@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capitalist Crisis Simulator</title>
+<meta name="description" content="Operate simple numerical models of four Marxist theories of crisis: disproportionality, underconsumption, overaccumulation and the tendency of the rate of profit to fall.">
+<link rel="alternate" hreflang="zh-Hant" href="../">
+<link rel="alternate" hreflang="en" href="./">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool, calm and exact like a planning-office ledger
+   IDEA a 計劃局 ledger book: each simulated year is a ruled row of c, v, s
+   PICTURE the live profit-rate / unemployment chart with crisis years shaded brick
+   COLOUR stone ground, black ink, brick red for profit and crises, white panels
+   TYPE Schibsted Grotesk throughout (English edition)
+   LAYOUT laptop: controls column left, chart + ledger right; phone: title, chart, controls, ledger */
+:root{color-scheme:light dark;--bg:light-dark(#e9e6e1,#151311);--ink:light-dark(#141210,#ece8e2);--panel:light-dark(#ffffff,#201d1a);--mute:light-dark(#5d5852,#a7a097);--line:light-dark(#d9d4cd,#36312d);--brick:light-dark(#c8371e,#ea5a3f);--blue:light-dark(#1f4e8c,#86b0e6);--band:light-dark(rgba(200,55,30,.10),rgba(234,90,63,.16));--soft:light-dark(#f4f2ee,#1a1816);--r:12px;--gap:20px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:0;border-bottom:3px solid var(--ink)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.eyebrow{font:700 12px/1 "Schibsted Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--brick);margin:0 0 10px}
+h1{font:700 clamp(30px,4.4vw,48px)/1.08 "Schibsted Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font:700 19px/1.3 "Schibsted Grotesk",sans-serif;margin:0 0 12px}
+.lede{color:var(--mute);margin:0;max-width:68ch;text-wrap:pretty}
+.tools{display:flex;gap:8px;flex:none}
+.tool{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:500 14px "Schibsted Grotesk",sans-serif;min-height:40px;min-width:40px;padding:6px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;cursor:pointer;text-decoration:none}
+.tool:hover{border-color:var(--ink)}
+.tool svg{width:18px;height:18px}
+nav{position:relative;display:flex;gap:4px;margin-top:26px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{display:flex;align-items:center;gap:10px;font:500 15px "Schibsted Grotesk",sans-serif;min-height:48px;padding:10px 18px 12px;border:0;border-radius:10px 10px 0 0;background:transparent;color:var(--mute);cursor:pointer;white-space:nowrap;position:relative;flex:none}
+nav button:hover{color:var(--ink);background:color-mix(in srgb,var(--panel) 55%,transparent)}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+nav .tag{font:700 12px/1 "Schibsted Grotesk",sans-serif;padding:5px 7px;border-radius:5px;background:color-mix(in srgb,currentColor 14%,transparent);letter-spacing:.02em}
+nav button[aria-selected=true] .tag{background:var(--brick);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.grid{display:grid;grid-template-columns:310px minmax(0,1fr);gap:var(--gap);align-items:start}
+.stack{display:grid;gap:var(--gap);align-content:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.ctlp h2{display:flex;align-items:flex-start;gap:8px}
+.ctlp h2::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--brick);flex:none;margin-top:.5em}
+.sub{font:700 12px/1 "Schibsted Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:20px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+.ctl{margin-bottom:16px}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;margin-bottom:2px}
+.ctl output{font:700 15px "Schibsted Grotesk",sans-serif;white-space:nowrap}
+.ctl small{display:block;color:var(--mute);font-size:12.5px;line-height:1.45;margin-top:2px}
+input[type=range]{width:100%;accent-color:var(--brick);height:28px;margin:2px 0}
+input[type=range]:disabled{opacity:.4}
+select{width:100%;font:15px "Schibsted Grotesk",sans-serif;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);margin-top:4px}
+.presets{display:grid;gap:6px;margin-bottom:4px}
+.presets .btn{text-align:left;display:flex;align-items:center;gap:10px}
+.presets .btn::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--line);flex:none}
+.presets .btn[aria-pressed=true]{border-color:var(--ink)}
+.presets .btn[aria-pressed=true]::before{border:4px solid var(--brick)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:500 14px "Schibsted Grotesk",sans-serif;min-height:42px;padding:8px 14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--brick);border-color:var(--brick);color:#fff;min-width:5.5em}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;min-height:40px;margin-bottom:8px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--brick);margin:0}
+.fig{position:relative;min-height:320px}
+.fig.sm{min-height:210px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12.5px "Schibsted Grotesk",sans-serif;fill:var(--mute)}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin:0 0 10px}
+.phead h2{margin:0;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mute);margin:0}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;border-top:4px solid var(--ink)}
+.kpi b{display:block;font:700 clamp(22px,2.4vw,30px)/1.1 "Schibsted Grotesk",sans-serif;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi.hot{border-top-color:var(--brick)}.kpi.hot b{color:var(--brick)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:2px solid var(--ink);font-weight:500;font-size:13px;color:var(--mute)}
+tbody tr:hover td{background:var(--soft)}
+td.num{font-family:"Schibsted Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+tr.cr td{color:var(--brick)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap)}
+.log{list-style:none;margin:0;padding:0;font-size:14px;max-height:420px;overflow:auto}
+.log li{padding:8px 0 8px 12px;border-bottom:1px solid var(--line);border-left:3px solid transparent}
+.log li.cr{border-left-color:var(--brick)}
+.log li b{font-family:"Schibsted Grotesk",sans-serif;margin-right:8px;white-space:nowrap}
+.log li.cr b{color:var(--brick)}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.yr{display:flex;align-items:center;gap:12px;margin-top:10px}
+.yr input{flex:1}
+.yr output{font:700 15px "Schibsted Grotesk",sans-serif;white-space:nowrap;min-width:4.5em;text-align:right}
+.bars .row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.bars .row.key{color:var(--mute);font-size:13px}
+.bars .track{height:24px;background:var(--soft);border-radius:5px;display:flex;overflow:hidden}
+.bars .seg{height:100%}
+.bars .v{text-align:right;font-family:"Schibsted Grotesk",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.say{font-size:15.5px;margin:14px 0 0;padding:14px 16px;border-left:4px solid var(--brick);background:var(--soft);border-radius:0 8px 8px 0}
+a{color:var(--brick);text-underline-offset:2px}
+details.panel summary{cursor:pointer;min-height:32px;font-weight:700;list-style-position:outside}
+details.panel ol{font-size:15px;margin:12px 0 0;padding-left:1.3em}
+details.panel li{margin:6px 0}
+.basis h2{font-size:16px}
+.basis p{margin:0 0 8px;max-width:80ch}
+.basis p:last-child{margin-bottom:0}
+.doc{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start}
+.toc{position:sticky;top:16px;display:flex;flex-direction:column;gap:2px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.toc .sub{margin:0 0 8px;padding:0;border:0}
+.toc button{font:500 14px "Schibsted Grotesk",sans-serif;text-align:left;padding:7px 10px;border:0;border-radius:6px;background:transparent;color:var(--mute);cursor:pointer;border-left:2px solid transparent}
+.toc button:hover{color:var(--ink);background:var(--soft)}
+.toc button.on{color:var(--ink);border-left-color:var(--brick);background:var(--soft)}
+.prose{max-width:860px}
+.prose>.lede{font-size:18px;color:var(--ink);padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--brick);border-radius:0 var(--r) var(--r) 0;max-width:none}
+.prose h2{font:700 26px/1.25 "Schibsted Grotesk",sans-serif;margin:48px 0 12px;padding-top:16px;border-top:2px solid var(--ink)}
+.prose h3{font-size:16px;margin:24px 0 6px;color:var(--brick)}
+.prose p,.prose li{max-width:75ch}
+.prose li{margin:5px 0}
+.prose .scroll{margin:14px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:4px 8px}
+.prose table{margin:0}
+.txt th,.txt td{white-space:normal;text-align:left;vertical-align:top;min-width:6.5em}
+.txt tbody tr:last-child td{border-bottom:0}
+.src{font-size:14px;color:var(--mute)}
+footer.band{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding-top:24px;padding-bottom:32px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.hidden{display:none}
+@media(max-width:1180px){nav .ext{display:none}}
+@media(max-width:1060px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.doc{grid-template-columns:minmax(0,1fr);gap:24px}.toc{position:static;flex-direction:row;flex-wrap:wrap}.toc .sub{width:100%}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.ctlp{order:2}.two{grid-template-columns:minmax(0,1fr)}.top{flex-direction:column-reverse}.tools{align-self:flex-end}}
+@media(max-width:520px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:last-child{grid-column:1/-1}nav{margin-left:calc(-1*max(4vw,16px));margin-right:calc(-1*max(4vw,16px));padding:0 max(4vw,16px)}.bars .row{grid-template-columns:7.5em minmax(0,1fr) 4.5em;font-size:13px}.panel{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<div class="top"><div>
+<p class="eyebrow">Marxian Crisis Theory · Simulator</p>
+<h1>Capitalist Crisis Simulator</h1>
+<p class="lede">Four Marxist theories of crisis, built as small models you can operate. All amounts are abstract units of value; the models are deliberately simplified to show the logic of each theory, not to forecast a real economy. Explanations and sources are in the “Theory &amp; Sources” tab.</p>
+</div>
+<div class="tools">
+<a class="tool" id="lang" href="../" hreflang="zh-Hant" lang="zh-Hant" title="切換到中文">中文</a>
+<button class="tool" id="theme" type="button" aria-label="Toggle light or dark theme" title="Toggle light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></div>
+<nav role="tablist" aria-label="Simulator tabs">
+<button role="tab" data-v="island" aria-selected="true"><span class="tag">c+d</span>Accumulation cycle<span class="ext">&nbsp;(island of 100)</span></button>
+<button role="tab" data-v="sectors" aria-selected="false"><span class="tag">a</span>Disproportionality<span class="ext">&nbsp;(two departments)</span></button>
+<button role="tab" data-v="demand" aria-selected="false"><span class="tag">b</span>Underconsumption<span class="ext">&nbsp;(who buys?)</span></button>
+<button role="tab" data-v="theory" aria-selected="false"><span class="tag">§</span>Theory &amp; Sources</button>
+</nav>
+</div></header>
+
+<main class="band"><div class="wrap">
+
+<section id="v-island">
+<div class="grid">
+<div class="panel ctlp">
+<h2>Scenario</h2>
+<div class="presets" role="group" aria-label="Scenario">
+<button class="btn" data-p="c" aria-pressed="false">c only: no new machinery</button>
+<button class="btn" data-p="cd" aria-pressed="true">c+d: continuous mechanization</button>
+<button class="btn" data-p="cheap" aria-pressed="false">Machinery becomes much cheaper</button>
+</div>
+<p class="sub">Capitalists and workers</p>
+<div class="ctl"><label for="sigma">Share of profit capitalists consume <output id="o-sigma"></output></label><input type="range" id="sigma" min="0.2" max="0.9" step="0.05" value="0.5"><small>The rest is all reinvested (accumulated)</small></div>
+<div class="ctl"><label for="gL">Annual growth of working population <output id="o-gL"></output></label><input type="range" id="gL" min="0" max="0.04" step="0.005" value="0.01"></div>
+<div class="ctl"><label for="beta">Workers’ bargaining power <output id="o-beta"></output></label><input type="range" id="beta" min="0.5" max="4" step="0.5" value="2"><small>How fast wages are bid up when unemployment is below 10%</small></div>
+<div class="ctl"><label for="rMin">Minimum rate of profit for investment <output id="o-rMin"></output></label><input type="range" id="rMin" min="0.06" max="0.16" step="0.005" value="0.12"><small>If the rate of profit falls below this line, investment stops and a crisis breaks out</small></div>
+<p class="sub">Technical change</p>
+<label class="chk"><input type="checkbox" id="mech" checked>Keep mechanizing (new machinery)</label>
+<div class="ctl"><label for="mRate">Annual growth of machinery per worker <output id="o-mRate"></output></label><input type="range" id="mRate" min="0.005" max="0.05" step="0.005" value="0.02"><small>Speeds up 2.5× when labour is scarce (unemployment &lt; 5%)</small></div>
+<div class="ctl"><label for="cheap">Cheapening of machinery itself <output id="o-cheap"></output></label><input type="range" id="cheap" min="0" max="0.9" step="0.1" value="0.3"><small>A counteracting factor: more machines, but their value grows more slowly</small></div>
+</div>
+
+<div class="stack">
+<div class="kpis" id="kpis"></div>
+<div class="panel">
+<div class="phead"><h2>Rate of profit and unemployment</h2><div class="legend"><span><i style="background:var(--brick)"></i>Rate of profit</span><span><i style="background:var(--ink)"></i>Unemployment rate</span><span><i style="background:var(--band);height:12px"></i>Crisis year</span></div></div>
+<div class="fig" id="ch1"><svg aria-label="Rate of profit and unemployment rate by year"></svg></div>
+<div class="yr"><button class="btn pri" id="play">Play</button><input type="range" id="year" min="1" max="60" value="60" aria-label="Select year"><output id="o-year"></output></div>
+</div>
+<div class="panel">
+<div class="phead"><h2>Organic composition of capital and rate of exploitation</h2><div class="legend"><span><i style="background:var(--brick)"></i>Organic composition c/v (×)</span><span><i style="background:var(--blue)"></i>Rate of exploitation s/v (×)</span></div></div>
+<div class="fig sm" id="ch2"><svg aria-label="Organic composition and rate of exploitation by year"></svg></div>
+</div>
+</div>
+</div>
+
+<div class="stack" style="margin-top:var(--gap)">
+<div class="two">
+<div class="panel"><h2 id="ledger-h">Ledger</h2><div class="scroll"><table id="ledger"></table></div>
+<p class="note">Each worker creates a fixed 100 units of new value a year, however much machinery they work with. More machinery only means more products, each of them cheaper.</p></div>
+<div class="panel"><h2>Chronicle</h2><ul class="log" id="log"></ul></div>
+</div>
+<details class="panel"><summary>How the model works (each year)</summary>
+<ol>
+<li>Total capital ÷ (machinery per worker + wage per worker) = the number of workers capital wants to hire, capped by the working population. Capital that cannot find workers becomes “idle capital”.</li>
+<li>New value = workers employed × 100; surplus-value = new value − total wages; rate of profit = surplus-value ÷ total capital (idle capital included).</li>
+<li>If the rate of profit is above the threshold, capitalists reinvest all the profit they do not consume. Below it, investment stops and that part of the product goes unsold; the idle capital plus a further fifth or more of total capital is destroyed (bankruptcies, scrapping), and the value of machinery is written down with it.</li>
+<li>Wages move towards the value of labour-power: bid up when unemployment is low, pushed down when it is high. Value of labour-power = 50 × standard of living ÷ productivity; productivity rises with mechanization (necessaries become cheaper).</li>
+</ol></details>
+<div class="panel basis"><h2>Theoretical basis</h2><p><b>Crisis c, overaccumulation:</b> once the working population is fully employed, new value hits a ceiling, and additional capital produces no additional surplus-value (<i>Capital</i> III, ch. 15, §3); wages fluctuate with the size of the industrial reserve army (I, ch. 25; ch. 23 in the German edition).</p><p><b>Crisis d, the tendency of the rate of profit to fall:</b> mechanization raises the organic composition of capital (III, chs. 13–15), and “cheapening of machinery” corresponds to one of the counteracting factors in ch. 14. Whether the law holds is still debated (Okishio 1961; Heinrich 2013). The response of wages to unemployment follows Goodwin’s (1967) growth-cycle model; the parameters are simplifying assumptions of this model. <a href="#theory">Full discussion and sources</a></p></div>
+</div>
+</section>
+
+<section id="v-sectors" class="hidden">
+<div class="grid">
+<div class="panel ctlp">
+<h2>Shock</h2>
+<div class="ctl"><label for="m2">Machinery bought by Dept. II in year 1 <output id="o-m2"></output></label><input type="range" id="m2" min="10" max="20" step="1" value="15"><small>Normally 20 bn</small></div>
+<label class="chk"><input type="checkbox" id="recover">Dept. II resumes normal purchases from year 2</label>
+<div class="ctl"><label for="strat">Strategy of the machinery capitalists</label>
+<select id="strat">
+<option value="cut">Cut output at once</option>
+<option value="gamble">Take a gamble</option>
+</select><small>Cut at once: produce this year’s demand minus inventory. Gamble: keep producing 60 in year 2.</small></div>
+<p class="note">Starting point: machinery industry (Department I) 40c + 10v + 10s = 60 bn; consumer-goods industry (Department II) 20c + 5v + 5s = 30 bn. Capitalists’ consumption depends on last year’s profit (with a floor for basic spending); output closes 60% of the gap each year, and inventories are worked off over two years.</p>
+</div>
+<div class="stack">
+<div class="panel"><div class="phead"><h2>Department I (machinery): output by year</h2></div><div class="bars" id="sbars"></div><p class="say" id="ssay"></p></div>
+<div class="panel"><div class="phead"><h2>Both departments, year by year (bn)</h2></div><div class="scroll"><table id="stab"></table></div>
+<p class="note">The model has no state, no credit and no price cuts, so as long as Department II keeps buying less, the decline does not stop by itself. In reality these factors can dampen it or amplify it.</p></div>
+<div class="panel basis"><h2>Theoretical basis</h2><p><b>Crisis a, disproportionality:</b> the starting point is the reproduction schemes of <i>Capital</i> II, chs. 20–21. The machinery industry stands for Department I (means of production) and the consumer-goods industry for Department II (means of consumption); the condition of exchange between them is I(v+s) = IIc. The classic statements of disproportionality as the cause of crises are Tugan-Baranovsky (1894) and Hilferding’s <i>Finance Capital</i> (1910), chs. 16–20. The rules for adjusting output and working off inventories are simplifying assumptions of this model, not taken from the original texts. <a href="#theory">Full discussion and sources</a></p></div>
+</div>
+</div>
+</section>
+
+<section id="v-demand" class="hidden">
+<div class="grid">
+<div class="panel ctlp">
+<h2>This year creates 100 bn of new value</h2>
+<div class="ctl"><label for="wage">Total wages <output id="o-wage"></output></label><input type="range" id="wage" min="30" max="70" step="1" value="40"><small>The rest is profit (surplus-value)</small></div>
+<div class="ctl"><label for="cc">Capitalists’ own consumption <output id="o-cc"></output></label><input type="range" id="cc" min="5" max="25" step="1" value="10"></div>
+<div class="ctl"><label for="imode">How capitalists decide to invest</label>
+<select id="imode">
+<option value="acc">Follow the consumer market</option>
+<option value="tugan">Invest all remaining profit</option>
+</select><small>The first follows the underconsumptionist view; the second is Tugan-Baranovsky’s rebuttal.</small></div>
+</div>
+<div class="stack">
+<div class="panel"><div class="phead"><h2>Who buys the 100 bn of commodities?</h2></div><div class="bars" id="dbars"></div><p class="say" id="dsay"></p></div>
+<div class="panel">
+<div class="phead"><h2>Total wages and unsold commodities</h2><div class="legend"><span><i style="background:var(--brick)"></i>Unsold commodities (bn)</span><span>Horizontal axis: total wages (bn)</span></div></div>
+<div class="fig sm" id="ch3"><svg aria-label="Total wages and unsold commodities"></svg></div>
+</div>
+<div class="panel basis"><h2>Theoretical basis</h2><p><b>Crisis b, underconsumption:</b> in <i>Capital</i> III, ch. 30, Marx calls the poverty and restricted consumption of the masses “the ultimate reason for all real crises”; Luxemburg (1913) and Baran &amp; Sweezy (1966) developed the argument. Switching to “invest all remaining profit” gives the rebuttal of Tugan-Baranovsky and Lenin; Marx himself, in II, ch. 20, §4, dismissed underconsumptionism as a tautology. The formula by which investment follows the consumer market is a simplifying assumption of this model. <a href="#theory">Full discussion and sources</a></p></div>
+</div>
+</div>
+</section>
+
+<section id="v-theory" class="hidden">
+<div class="doc">
+<div class="toc" role="navigation" aria-label="On this page">
+<p class="sub">On this page</p>
+<button data-go="t-overview">Overview</button><button data-go="t-basics">Basic concepts</button><button data-go="t-a">a Disproportionality</button><button data-go="t-b">b Underconsumption</button><button data-go="t-c">c Overaccumulation</button><button data-go="t-d">d Falling rate of profit</button><button data-go="t-links">Interactions</button><button data-go="t-resp">How capitalism responds</button><button data-go="t-critique">Criticisms &amp; debates</button><button data-go="t-refs">References</button>
+</div>
+<div class="prose">
+<p class="lede">All four theories treat crisis as a rupture in the circuit of capital, M–C…P…C′–M′. They differ on where it breaks: a and b break at whether commodities can be sold (the <em>realization</em> of value); c and d break at whether, once sold, they yield enough profit (the <em>valorization</em> of capital).</p>
+
+<h2 id="t-overview">Overview</h2>
+<p>Marx never wrote a finished theory of crisis; his arguments are scattered across the three volumes of <i>Capital</i>, <i>Theories of Surplus-Value</i> and the <i>Grundrisse</i>. The four-way classification is a later systematization: Sweezy (1942), chs. 8–12, groups a and b as “realization crises” and d as crises arising from the falling tendency of the rate of profit; c, “overaccumulation”, became a common umbrella term from the 1970s onwards.</p>
+<p>All four share a premise, the <em>possibility</em> of crisis: money separates sale from purchase, so one can sell without immediately buying (<i>Capital</i> I, ch. 3; <i>Theories of Surplus-Value</i>, Part II, ch. 17, against Say’s law). What each theory has to explain is why crises occur <em>necessarily and repeatedly</em>.</p>
+<div class="scroll"><table class="txt">
+<thead><tr><th>Theory</th><th>Point of rupture</th><th>In one sentence</th><th>Core text</th><th>Key figures</th></tr></thead>
+<tbody>
+<tr><td>a Disproportionality</td><td>Exchange between departments</td><td>The outputs of different branches fail to match, setting off chain reductions in output</td><td><i>Capital</i> II, chs. 20–21</td><td>Tugan-Baranovsky, Hilferding</td></tr>
+<tr><td>b Underconsumption</td><td>Final demand</td><td>Wages are held down, so surplus-value cannot be realized</td><td><i>Capital</i> III, ch. 30</td><td>Luxemburg, Baran &amp; Sweezy</td></tr>
+<tr><td>c Overaccumulation</td><td>Too much capital relative to labour</td><td>Additional capital produces no additional surplus-value</td><td><i>Capital</i> III, ch. 15, §3</td><td>Harvey, Brenner, Glyn &amp; Sutcliffe</td></tr>
+<tr><td>d Tendency of the rate of profit to fall</td><td>Production of value</td><td>A rising share of machinery depresses the rate of profit</td><td><i>Capital</i> III, chs. 13–15</td><td>Grossmann, Shaikh, Kliman</td></tr>
+</tbody></table></div>
+
+<h2 id="t-basics">Basic concepts: c, v, s and three ratios</h2>
+<p>A garment factory uses up 600 units of cloth and machine wear in a year (<b>constant capital</b>, c) and pays 200 in wages (<b>variable capital</b>, v). Its workers create 400 of new value; after their wages are paid, 200 remains as <b>surplus-value</b>, s. The clothes are worth c + v + s = 1,000 in total (<i>Capital</i> I, chs. 8–9; chs. 6–7 in the German edition).</p>
+<ul>
+<li><b>Rate of profit</b> r = s ÷ (c + v) = 200 ÷ 800 = 25%, which can also be written (s/v) ÷ (c/v + 1)</li>
+<li><b>Rate of surplus-value</b> (rate of exploitation) s/v = 100%</li>
+<li><b>Organic composition of capital</b> c/v = 3; the higher it is, the more production relies on machinery and the fewer workers it employs</li>
+</ul>
+<p><b>Value and price.</b> Value (socially necessary labour-time) fixes the centre of gravity; supply and demand govern how far market prices deviate from it. When supply and demand balance, the two forces cancel out, so they cannot explain the level of prices (<i>Capital</i> III, ch. 10). The value of labour-power also contains “a historical and moral element” (I, ch. 6; ch. 4, §3 in the German edition). The principle of this simulator: <b>the total of new value is determined by labour; supply and demand only affect how that pie is divided.</b></p>
+
+<h2 id="t-a">a Disproportionality</h2>
+<p>No one coordinates in advance how much each branch should produce; proportions can only be corrected after the fact, through price fluctuations, inventories and bankruptcies (the “anarchy of production”). Marx divides social production into Department I (means of production) and Department II (means of consumption), and illustrates simple reproduction with I: 4000c + 1000v + 1000s and II: 2000c + 500v + 500s. What each department buys from the other must be equal: <b>I(v+s) = IIc</b> (<i>Capital</i> II, ch. 20). Under expanded reproduction the condition becomes I(v+s) &gt; IIc (ch. 21).</p>
+<p>The example in tab a: Department II buys 5 bn less machinery; Department I cuts output and lays off workers, and the lost income in turn leaves consumer goods unsold. “Take a gamble” only changes the timing and severity of the cutback.</p>
+<h3>Textual basis</h3>
+<ul>
+<li><i>Capital</i> II, chs. 18–21 (the reproduction schemes)</li>
+<li>Tugan-Baranovsky, <i>Industrial Crises in Contemporary England</i> (Russian 1894; German ed. 1901): as long as proportions are right, capital can accumulate without limit; disproportionality is the sole cause of crises</li>
+<li>Hilferding, <i>Finance Capital</i> (1910), chs. 16–20: the anarchy of production is one of the general conditions of crisis; what governs the direction of production is the realization of profit, not consumption (<a href="https://www.marxists.org/archive/hilferding/1910/finkap/ch16.htm">ch. 16 online</a>)</li>
+<li>Lenin, “On the So-Called Market Question” (1893); <i>The Development of Capitalism in Russia</i> (1899), ch. 1</li>
+</ul>
+<h3>Criticisms</h3>
+<ul>
+<li>It can explain partial gluts, but hardly the <em>general overproduction</em> in which every branch fails to sell at once</li>
+<li>Taken to its conclusion it becomes reformist: cartels or state planning could abolish crises (hence the criticism of Hilferding’s “general cartel”)</li>
+<li>Neoclassical and Keynesian economists argue that sectoral mismatches are absorbed by relative prices, and that the real problem is deficient aggregate demand</li>
+</ul>
+
+<h2 id="t-b">b Underconsumption</h2>
+<p>Workers receive only v but produce v + s; for the surplus-value to be sold, capitalists must consume and invest. When wages are held down, the consumer market shrinks, and the willingness to invest may shrink with it. The example in tab b: wages are cut from 50 bn to 40 bn; capitalists would need to invest 50 bn for everything to sell, but invest only about 35 bn, leaving about 15 bn unsold.</p>
+<h3>Textual basis</h3>
+<ul>
+<li>Sismondi, <i>New Principles of Political Economy</i> (1819); Malthus, <i>Principles of Political Economy</i> (1820)</li>
+<li><i>Capital</i> III, ch. 30: “the ultimate reason for all real crises always remains the poverty and restricted consumption of the masses”, set against the drive of capitalist production to develop the productive forces as if only society’s absolute capacity to consume were their limit (<a href="https://www.marxists.org/archive/marx/works/1894-c3/ch30.htm">English text online</a>)</li>
+<li>Luxemburg, <i>The Accumulation of Capital</i> (1913): surplus-value can only be realized by drawing in non-capitalist strata and regions</li>
+<li>Sweezy, <i>The Theory of Capitalist Development</i> (1942), ch. 10; Baran &amp; Sweezy, <i>Monopoly Capital</i> (1966)</li>
+</ul>
+<h3>Criticisms</h3>
+<ul>
+<li>In <i>Capital</i> II, ch. 20, §4, Marx calls it “sheer tautology” to say that crises are caused by a lack of effective consumption, and notes that crises tend to be preceded by a period in which wages rise generally (see the summary in <a href="https://www.marxists.org/subject/economy/authors/winternitz/1949/marxisttheoryofcrisis.htm">Winternitz 1949</a>)</li>
+<li>Engels, <i>Anti-Dühring</i> (1878), Part III, ch. 3: the underconsumption of the masses long predates capitalism; a constant cannot explain a cycle</li>
+<li>Tugan-Baranovsky and Lenin: investment is itself demand. Switch the simulator to “invest all remaining profit” and the gap disappears</li>
+</ul>
+
+<h2 id="t-c">c Overaccumulation</h2>
+<p>Once the working population is fully employed, new value hits a ceiling. Additional capital produces no additional surplus-value, and as capitalists bid up wages competing for workers, surplus-value may even fall: what Marx calls an “absolute overproduction of capital”. Crisis restores the rate of profit by devaluing capital, recreating unemployment and pushing wages down. Choose “c only” in tab c+d to see this cycle.</p>
+<h3>Textual basis</h3>
+<ul>
+<li><i>Capital</i> III, ch. 15: §2, “the real barrier of capitalist production is capital itself”; §3, “Excess Capital and Excess Population”</li>
+<li><i>Capital</i> I, ch. 25 (ch. 23 in the German edition), “The General Law of Capitalist Accumulation”: the rate of accumulation is the independent variable and the rate of wages the dependent one; the industrial reserve army regulates wages</li>
+<li>Grossmann, <i>The Law of Accumulation and Breakdown of the Capitalist System</i> (1929; <a href="https://www.marxists.org/archive/grossman/1929/breakdown/ch03.htm">ch. 3 online</a>)</li>
+<li>Harvey, <i>The Limits to Capital</i> (1982); Brenner, “The Economics of Global Turbulence” (<i>New Left Review</i> 229, 1998; expanded ed. Verso 2006)</li>
+<li>The profit-squeeze school: Glyn &amp; Sutcliffe (1972); Weisskopf (<i>Cambridge Journal of Economics</i> 3(4), 1979); Goodwin (1967) formalized the wage–unemployment cycle as a system of differential equations</li>
+</ul>
+<h3>Criticisms</h3>
+<ul>
+<li>“Too much capital” is defined as “too low a rate of profit”, so the theory risks describing rather than explaining</li>
+<li>Profit-squeeze theory and the orthodox falling-rate-of-profit theory contradict each other: the first says profits are squeezed by wages, the second that they are diluted by machinery</li>
+<li>Hayek (1931) and Minsky (1986) also offer overinvestment theories, but trace them to credit and expectations, with no need for the labour theory of value</li>
+</ul>
+
+<h2 id="t-d">d The tendency of the rate of profit to fall (TRPF)</h2>
+<p>Competition drives capitalists to replace labour with machinery, but only living labour creates new value. The greater the weight of machinery, the larger the capital over which the same surplus-value is spread, so the rate of profit tends to fall. Even if wages were zero, the rate of profit could not exceed new value ÷ constant capital, and this ceiling falls as machinery grows: r = s/(c+v) &lt; (s+v)/c. Choose “continuous mechanization” in tab c+d to watch the organic composition rise and each recovery peak lower than the last.</p>
+<h3>Counteracting factors (<i>Capital</i> III, ch. 14)</h3>
+<ol>
+<li>Increasing intensity of exploitation</li>
+<li>Depression of wages below the value of labour-power</li>
+<li>Cheapening of the elements of constant capital (the simulator’s “cheapening of machinery”)</li>
+<li>Relative surplus population</li>
+<li>Foreign trade</li>
+<li>The increase of share capital</li>
+</ol>
+<h3>Textual basis</h3>
+<ul>
+<li><i>Capital</i> III, chs. 13–15; in the <i>Grundrisse</i> (Notebook VII) Marx calls it “in every respect the most important law of modern political economy”</li>
+<li>Shaikh, <i>Capitalism: Competition, Conflict, Crises</i> (2016); Kliman, <i>Reclaiming Marx’s “Capital”</i> (2007); Carchedi &amp; Roberts (eds.), <i>World in Crisis</i> (2018)</li>
+</ul>
+<h3>Criticisms and debates</h3>
+<ul>
+<li><b>Indeterminacy</b> (Joan Robinson, Sweezy 1942, Heinrich): the organic composition and the rate of exploitation rise together, so the net effect is theoretically indeterminate</li>
+<li><b>The Okishio theorem</b>: Okishio, “Technical Changes and the Rate of Profit”, <a href="https://econbiz.de/Record/technical-changes-and-the-rate-of-profit-okishio-nobuo/10002589627"><i>Kobe University Economic Review</i> 7 (1961): 85–99</a>. With a constant real wage, cost-reducing technical change necessarily raises the rate of profit (summarized in <a href="https://da.lib.kobe-u.ac.jp/da/kernel/81000911">Nakatani &amp; Hagiwara 1997</a>). Steedman, <i>Marx after Sraffa</i> (1977), generalized the argument</li>
+<li><b>Philological debate</b>: Heinrich, “Crisis Theory, the Law of the Tendency of the Profit Rate to Fall, and Marx’s Studies in the 1870s”, <a href="https://monthlyreview.org/product/mr-064-11-2013-04"><i>Monthly Review</i> 64(11), 2013</a>, argues that the law cannot be proven and that the late Marx had doubts about it; for replies by Kliman, Freeman and others see <a href="https://mpra.ub.uni-muenchen.de/48535">MPRA 48535 (2013)</a></li>
+<li><b>Empirical debate</b>: long-run estimates of the rate of profit by Duménil &amp; Lévy, Kliman, Roberts, Basu and others differ widely; there is still no consensus</li>
+</ul>
+
+<h2 id="t-links">Interactions with other systems</h2>
+<p>The industrial reserve army is the pivot: accumulation drains it (crisis c), while machinery and crisis refill it (crisis d and the recovery after a crisis).</p>
+<div class="scroll"><table class="txt">
+<thead><tr><th>System</th><th>How it works</th><th>Which crisis it affects</th><th>Sources</th></tr></thead>
+<tbody>
+<tr><td>Industrial reserve army (relative surplus population)</td><td>More unemployment → lower wages; accumulation absorbs the unemployed, machinery and crisis recreate them</td><td>The core of c; mechanization in d creates unemployment</td><td><i>Capital</i> I, ch. 25 (German ch. 23); III, ch. 14</td></tr>
+<tr><td>Workers’ bargaining power (unions, minimum wage, hours legislation)</td><td>Bargaining power depends on more than unemployment; legal limits on the working day close off the lengthening of hours</td><td>c (profit squeeze); b (higher wages support demand)</td><td><i>Capital</i> I, ch. 10 (German ch. 8); Glyn &amp; Sutcliffe 1972; Kalecki 1943</td></tr>
+<tr><td>Technical progress</td><td>Cheaper necessaries → relative surplus-value; cheaper machinery → devaluation of constant capital</td><td>Drives d, and also counteracts it</td><td><i>Capital</i> I, chs. 12, 15 (German chs. 10, 13); III, ch. 14</td></tr>
+<tr><td>Credit and finance</td><td>Lets capitalists ride out difficulties and expand production; crises come later but bigger</td><td>All: shapes timing and scale</td><td><i>Capital</i> III, chs. 25, 27, 30; Minsky 1986</td></tr>
+<tr><td>The state</td><td>Bailouts, fiscal spending, welfare, labour law</td><td>b (demand management); c (slows the destruction of capital)</td><td>Keynes 1936; Kalecki 1943; O’Connor 1973</td></tr>
+<tr><td>The international dimension</td><td>Migrant labour, offshoring, foreign trade: extra labour supply and wider markets</td><td>c (spatial fix); b (non-capitalist markets); d (counteracting factor)</td><td>Harvey 1982; Luxemburg 1913; III, ch. 14, §5</td></tr>
+</tbody></table></div>
+
+<h2 id="t-resp">How capitalism responds</h2>
+<p>Capitalism usually does not abolish crises; it postpones them, displaces them or changes their form. The <i>Manifesto of the Communist Party</i> (1848), section I, already names three remedies: the enforced destruction of a mass of productive forces, the conquest of new markets and the more thorough exploitation of old ones, each of which only paves the way for more extensive crises. Crisis is itself a response: the devaluation of capital, the rebuilding of the reserve army and the centralization of capital restore the rate of profit (<i>Capital</i> III, ch. 15; I, ch. 25; II, ch. 9).</p>
+<div class="scroll"><table class="txt">
+<thead><tr><th>Strategy</th><th>Mainly addresses</th><th>New problems</th><th>Sources</th></tr></thead>
+<tbody>
+<tr><td>Mechanization, raising productivity</td><td>c</td><td>Rising organic composition leads into d</td><td><i>Capital</i> I, chs. 12, 15</td></tr>
+<tr><td>Intensified exploitation, wage cuts</td><td>d</td><td>A shrinking consumer market deepens b</td><td><i>Capital</i> III, ch. 14</td></tr>
+<tr><td>Spatial fix: offshoring, new markets</td><td>c, b</td><td>Overaccumulation recurs elsewhere</td><td>Harvey 1982, 2003</td></tr>
+<tr><td>Temporal fix: credit, public debt, long-term infrastructure</td><td>b, c</td><td>Debt piles up</td><td>Harvey 1982; Streeck 2013</td></tr>
+<tr><td>Accumulation by dispossession: privatization, enclosure</td><td>c</td><td>Social conflict</td><td>Harvey 2003</td></tr>
+<tr><td>Financialization</td><td>d</td><td>Financial instability, bubbles</td><td>Arrighi 1994; Krippner 2011; Lapavitsas 2013</td></tr>
+<tr><td>State demand management, welfare state</td><td>b</td><td>Higher bargaining power may deepen c; deficits and inflation</td><td>Keynes 1936; Kalecki 1943</td></tr>
+<tr><td>Lender of last resort, bailouts</td><td>Credit collapse</td><td>Moral hazard</td><td>Bagehot 1873; Minsky 1986</td></tr>
+</tbody></table></div>
+<p>Jessop sums it up: every fix postpones or displaces crisis tendencies, only to make them more acute later (<a href="https://www.lancaster.ac.uk/fass/resources/sociology-online-papers/papers/jessop-spatio-temporal-fixes.pdf">Spatial Fixes, Temporal Fixes, and Spatio-Temporal Fixes</a>). The major restructurings in history: monopoly and imperialism after the Long Depression of 1873–1896 (Hilferding, Lenin); the New Deal, Keynesianism and Fordism after 1929 (Aglietta 1976); neoliberalism after the 1970s (Duménil &amp; Lévy 2004; Harvey 2005); bailouts, quantitative easing and austerity after 2008 (Tooze 2018).</p>
+<p>Another reading holds that these responses show crises can be managed through institutional learning: Schumpeter (1942) sees crisis as renewal through “creative destruction”; Friedman &amp; Schwartz (1963) blame the Great Depression on monetary-policy errors; Bernanke, Geithner and Paulson (2019) explain from the policymakers’ side why rescue was necessary.</p>
+
+<h2 id="t-critique">Main criticisms and debates</h2>
+<div class="scroll"><table class="txt">
+<thead><tr><th>Level</th><th>Issue</th><th>Key works</th></tr></thead>
+<tbody>
+<tr><td>Internal: which crisis is fundamental?</td><td>The realization (b), falling-rate-of-profit (d) and profit-squeeze (c) schools criticize one another; some argue Marx had no general theory of crisis at all</td><td>Sweezy 1942; Shaikh 1978; Clarke 1994; Heinrich 2013</td></tr>
+<tr><td>Theoretical: does the law of the falling rate of profit hold?</td><td>Indeterminacy; the Okishio theorem; the TSSI (temporal single-system interpretation) rebuttal</td><td>Okishio 1961; Steedman 1977; Kliman 2007</td></tr>
+<tr><td>Empirical: has the rate of profit actually fallen?</td><td>Different treatments of capital-stock valuation and the financial sector give divergent results</td><td>Duménil &amp; Lévy 2004; Basu &amp; Vasudevan 2013</td></tr>
+<tr><td>Foundations: the labour theory of value</td><td>The transformation problem; subjective value theory derives value from marginal utility</td><td>Böhm-Bawerk 1896; Steedman 1977</td></tr>
+<tr><td>Prediction: will capitalism break down?</td><td>Breakdown theory versus capitalism’s resilience; long-wave theory</td><td>Grossmann 1929; Mandel 1972</td></tr>
+</tbody></table></div>
+<p>Note too that Volumes II and III of <i>Capital</i> were edited by Engels from Marx’s manuscripts after his death. Since the MEGA² edition published the original manuscripts, whether Marx abandoned the law of the falling rate of profit has become a new point of dispute.</p>
+
+<h2 id="t-refs">References</h2>
+<p class="src"><b>Chapter numbering:</b> in Volume I of <i>Capital</i>, the English translations (Moore &amp; Aveling; Fowkes for Penguin) number the chapters differently from the German edition, which the Chinese translation follows: German ch. 4 = English chs. 4–6, chs. 6–7 = chs. 8–9, ch. 8 = ch. 10, ch. 10 = ch. 12, ch. 13 = ch. 15, ch. 23 = ch. 25. This page uses the English numbering for Volume I, giving the German number where useful; Volumes II and III are numbered the same in all editions. Linked entries have been checked against online sources; other bibliographic details follow common editions, so check the edition you use before citing formally.</p>
+<h3>Marx and Engels</h3>
+<ul>
+<li><i>Manifesto of the Communist Party</i> (1848), section I, “Bourgeois and Proletarians”</li>
+<li><i>Grundrisse</i> (1857–58), Notebook VII</li>
+<li><i>Capital</i>, Vol. I (1867): chs. 3, 4–6, 8–10, 12, 15, 25</li>
+<li><i>Capital</i>, Vol. II (1885, ed. Engels): chs. 9, 18–21</li>
+<li><i>Capital</i>, Vol. III (1894, ed. Engels): chs. 10, 13–15, 25, 27, <a href="https://www.marxists.org/archive/marx/works/1894-c3/ch30.htm">30</a></li>
+<li><i>Theories of Surplus-Value</i>, Part II, ch. 17</li>
+<li>Engels, <i>Anti-Dühring</i> (1878), Part III, ch. 3</li>
+</ul>
+<h3>Classical Marxism</h3>
+<ul>
+<li>Tugan-Baranovsky, <i>Industrial Crises in Contemporary England</i> (1894; German ed. 1901)</li>
+<li>Lenin, “On the So-Called Market Question” (1893); <i>The Development of Capitalism in Russia</i> (1899); <i>Imperialism, the Highest Stage of Capitalism</i> (1917)</li>
+<li>Hilferding, <i>Finance Capital</i> (1910), <a href="https://www.marxists.org/archive/hilferding/1910/finkap/ch16.htm">ch. 16</a></li>
+<li>Luxemburg, <i>The Accumulation of Capital</i> (1913); Bukharin, <i>Imperialism and the Accumulation of Capital</i> (1924)</li>
+<li>Grossmann, <i>The Law of Accumulation and Breakdown of the Capitalist System</i> (Leipzig: Hirschfeld, 1929), <a href="https://www.marxists.org/archive/grossman/1929/breakdown/ch03.htm">ch. 3</a></li>
+<li>Sweezy, <i>The Theory of Capitalist Development</i> (Oxford UP, 1942)</li>
+<li>Winternitz, “<a href="https://www.marxists.org/subject/economy/authors/winternitz/1949/marxisttheoryofcrisis.htm">The Marxist Theory of Crisis</a>” (1949)</li>
+<li>Baran &amp; Sweezy, <i>Monopoly Capital</i> (Monthly Review Press, 1966)</li>
+<li>Mandel, <i>Late Capitalism</i> (German 1972; English 1975)</li>
+</ul>
+<h3>Contemporary research and debate</h3>
+<ul>
+<li>Okishio, “Technical Changes and the Rate of Profit”, <a href="https://econbiz.de/Record/technical-changes-and-the-rate-of-profit-okishio-nobuo/10002589627"><i>Kobe University Economic Review</i> 7 (1961): 85–99</a></li>
+<li>Goodwin, “A Growth Cycle”, in Feinstein (ed.), <i>Socialism, Capitalism and Economic Growth</i> (Cambridge UP, 1967)</li>
+<li>Glyn &amp; Sutcliffe, <i>British Capitalism, Workers and the Profits Squeeze</i> (Penguin, 1972)</li>
+<li>Aglietta, <i>A Theory of Capitalist Regulation</i> (French 1976; English 1979)</li>
+<li>Steedman, <i>Marx after Sraffa</i> (NLB, 1977)</li>
+<li>Shaikh, “An Introduction to the History of Crisis Theories”, in URPE (ed.), <i>U.S. Capitalism in Crisis</i> (1978)</li>
+<li>Weisskopf, “Marxian Crisis Theory and the Rate of Profit in the Postwar U.S. Economy”, <i>Cambridge Journal of Economics</i> 3(4) (1979)</li>
+<li>Harvey, <i>The Limits to Capital</i> (1982); <i>The New Imperialism</i> (2003); <i>A Brief History of Neoliberalism</i> (2005)</li>
+<li>Clarke, <i>Marx’s Theory of Crisis</i> (Macmillan, 1994)</li>
+<li>Arrighi, <i>The Long Twentieth Century</i> (Verso, 1994)</li>
+<li>Nakatani &amp; Hagiwara, “<a href="https://da.lib.kobe-u.ac.jp/da/kernel/81000911">Product Innovation and the Rate of Profit</a>”, <i>Kobe University Economic Review</i> 43 (1997)</li>
+<li>Brenner, “The Economics of Global Turbulence”, <i>New Left Review</i> 229 (1998); expanded ed. Verso 2006</li>
+<li>Duménil &amp; Lévy, <i>Capital Resurgent</i> (Harvard UP, 2004); <i>The Crisis of Neoliberalism</i> (Harvard UP, 2011)</li>
+<li>Jessop, “<a href="https://www.lancaster.ac.uk/fass/resources/sociology-online-papers/papers/jessop-spatio-temporal-fixes.pdf">Spatial Fixes, Temporal Fixes, and Spatio-Temporal Fixes</a>”, in Castree &amp; Gregory (eds.), <i>David Harvey: A Critical Reader</i> (2006)</li>
+<li>Glyn, <i>Capitalism Unleashed</i> (Oxford UP, 2006)</li>
+<li>Kliman, <i>Reclaiming Marx’s “Capital”</i> (Lexington, 2007)</li>
+<li>Krippner, <i>Capitalizing on Crisis</i> (Harvard UP, 2011)</li>
+<li>Heinrich, “Crisis Theory, the Law of the Tendency of the Profit Rate to Fall, and Marx’s Studies in the 1870s”, <a href="https://monthlyreview.org/product/mr-064-11-2013-04"><i>Monthly Review</i> 64(11) (2013)</a></li>
+<li>Kliman, Freeman, Potts, Gusev &amp; Cooney, “<a href="https://mpra.ub.uni-muenchen.de/48535">The Unmaking of Marx’s Capital</a>” (2013)</li>
+<li>Basu &amp; Vasudevan, “Technology, Distribution and the Rate of Profit in the US Economy”, <i>Cambridge Journal of Economics</i> 37(1) (2013)</li>
+<li>Lapavitsas, <i>Profiting Without Producing</i> (Verso, 2013)</li>
+<li>Streeck, <i>Gekaufte Zeit</i> (2013; English <i>Buying Time</i>, Verso 2014)</li>
+<li>Shaikh, <i>Capitalism: Competition, Conflict, Crises</i> (Oxford UP, 2016)</li>
+<li>Carchedi &amp; Roberts (eds.), <i>World in Crisis</i> (Zero Books, 2018)</li>
+<li>Tooze, <i>Crashed</i> (2018)</li>
+</ul>
+<h3>Non-Marxist works and critics</h3>
+<ul>
+<li>Sismondi, <i>New Principles of Political Economy</i> (1819); Malthus, <i>Principles of Political Economy</i> (1820)</li>
+<li>Bagehot, <i>Lombard Street</i> (1873)</li>
+<li>Böhm-Bawerk, <i>Karl Marx and the Close of His System</i> (1896)</li>
+<li>Hayek, <i>Prices and Production</i> (1931)</li>
+<li>Keynes, <i>The General Theory of Employment, Interest and Money</i> (1936), ch. 12</li>
+<li>Schumpeter, <i>Capitalism, Socialism and Democracy</i> (1942), ch. 7</li>
+<li>Kalecki, “Political Aspects of Full Employment”, <i>Political Quarterly</i> 14(4) (1943)</li>
+<li>Polanyi, <i>The Great Transformation</i> (1944)</li>
+<li>Friedman &amp; Schwartz, <i>A Monetary History of the United States</i> (Princeton UP, 1963)</li>
+<li>O’Connor, <i>The Fiscal Crisis of the State</i> (St. Martin’s, 1973)</li>
+<li>Minsky, <i>Stabilizing an Unstable Economy</i> (Yale UP, 1986)</li>
+<li>Bernanke, Geithner &amp; Paulson, <i>Firefighting</i> (2019)</li>
+</ul>
+</div>
+</div>
+</section>
+
+</div></main>
+
+<footer class="band"><div class="wrap">
+<span>The models are deliberately simplified to show the logic of each theory, not to forecast a real economy.</span>
+<span><a href="../" hreflang="zh-Hant" lang="zh-Hant">中文版</a> · <a href="https://github.com/trickster-2005/capitalism-crisis-simulation">Source on GitHub</a></span>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=(x,d=0)=>Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(x,d=1)=>f(x*100,d)+'%';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const views=['island','sectors','demand','theory'];
+function show(v){if(!views.includes(v))v='island';const mn=document.querySelector('main');if(mn&&mn.getBoundingClientRect().top<0)mn.scrollIntoView();views.forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));redrawAll();const sb=document.querySelector('nav [aria-selected=true]');if(sb)sb.parentNode.scrollLeft=sb.offsetLeft-24;if(typeof spy==='function')spy();}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.v;show(b.dataset.v);}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const t=$(b.dataset.go);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}));
+
+function ticks(max){const raw=max/4,p=10**Math.floor(Math.log10(raw)),m=raw/p,st=(m<1.5?1:m<3.5?2:5)*p;const t=[];for(let v=0;v<=max+1e-9;v+=st)t.push(v);return t;}
+function chart(el,n,series,o){
+  const s=el.querySelector('svg');const W=el.clientWidth,H=el.clientHeight;if(!W)return;
+  const m={l:46,r:14,t:12,b:28},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  let ymax=o.ymax||Math.max(1e-9,...series.flatMap(z=>z.d))*1.12;
+  const T=ticks(ymax);ymax=Math.max(ymax,T[T.length-1]);
+  const x=i=>m.l+(n>1?i*iw/(n-1):0),y=v=>m.t+ih-v/ymax*ih,bw=n>1?iw/(n-1):iw;
+  let out='';
+  (o.bands||[]).forEach((b,i)=>{if(b)out+=`<rect x="${x(i)-bw/2}" y="${m.t}" width="${bw}" height="${ih}" fill="var(--band)"/>`;});
+  T.forEach(v=>{out+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${o.fmt(v)}</text>`;});
+  const step=o.xstep?o.xstep(W):1;
+  for(let i=0;i<n;i+=step)out+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${o.xl(i)}</text>`;
+  series.forEach(z=>{out+=`<path d="${z.d.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('')}" fill="none" stroke="${z.c}" stroke-width="${z.w||2.2}" stroke-linejoin="round"/>`;});
+  if(o.cur!=null){out+=`<line x1="${x(o.cur)}" x2="${x(o.cur)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--ink)" stroke-dasharray="3 3"/>`;series.forEach(z=>{out+=`<circle cx="${x(o.cur)}" cy="${y(z.d[o.cur])}" r="4" fill="${z.c}"/>`;});}
+  s.innerHTML=out;
+}
+
+/* ---------- c + d island ---------- */
+const P={sigma:.5,gL:.01,beta:2,rMin:.12,mech:true,mRate:.02,cheap:.3};
+const presets={c:{mech:false},cd:{mech:true,mRate:.02,cheap:.3},cheap:{mech:true,mRate:.02,cheap:.8}};
+const T=60;let sim=[],sel=T-1;
+function simulate(p){
+  let L=90,K=20000,k=200,w=50,q=1,R=1;const rows=[],ev=[];let lastCV=Math.floor(k/w),tight=false;
+  for(let t=1;t<=T;t++){
+    const per=k+w,N=Math.min(K/per,L),idle=Math.max(0,K-N*per);
+    const nv=100*N,v=N*w,c=N*k,s=nv-v,r=s/K,u=1-N/L,crisis=r<p.rMin;
+    const row={t,L,N,u,w,vlp:50*R/q,k,c,v,s,nv,K,idle,r,cv:k/w,sv:s/v,crisis,unsold:0,destroyed:0};
+    if(u<.03&&!tight){tight=true;ev.push([t,`The unemployed are almost all hired (unemployment ${pct(u)}); capitalists start competing for workers and wages rise.`,0]);}
+    if(u>.06)tight=false;
+    if(crisis){
+      const d=Math.min(.6,idle/K+.2+2*(p.rMin-r));row.unsold=(1-p.sigma)*s;row.destroyed=K*d;
+      ev.push([t,`Crisis: the rate of profit (${pct(r)}) falls below ${pct(p.rMin)}. Capitalists stop investing; ${f(row.unsold)} units of commodities go unsold and ${f(row.destroyed)} units of capital are destroyed${idle>1?` (including ${f(idle)} units of idle capital)`:''}.`,1]);
+      K-=row.destroyed;k*=1-d*.3;
+    }else K+=(1-p.sigma)*s;
+    if(p.mech){const g=p.mRate*(u<.05?2.5:1);k*=1+g*(1-p.cheap);q*=1+.3*g;}
+    L*=1+p.gL;R*=1.004;
+    const vlp=50*R/q,tg=vlp*(1+p.beta*(.10-u));w+=.6*(tg-w);w=Math.min(95,Math.max(.7*vlp,w));
+    const cv=Math.floor(k/w);if(cv>lastCV){ev.push([t+1,`The organic composition reaches ${cv}×: every unit paid in wages now needs at least ${cv} units of machinery and materials.`,0]);lastCV=cv;}
+    rows.push(row);
+  }
+  return {rows,ev};
+}
+let EV=[];
+function readP(){['sigma','gL','beta','rMin','mRate','cheap'].forEach(k=>P[k]=+$(k).value);P.mech=$('mech').checked;
+  $('o-sigma').textContent=pct(P.sigma,0);$('o-gL').textContent=pct(P.gL,1);$('o-beta').textContent=f(P.beta,1);$('o-rMin').textContent=pct(P.rMin,1);$('o-mRate').textContent=pct(P.mRate,1);$('o-cheap').textContent=pct(P.cheap,0);
+  ['mRate','cheap'].forEach(k=>$(k).disabled=!P.mech);
+  const on=!P.mech?'c':P.mRate===.02&&P.cheap===.3?'cd':P.mRate===.02&&P.cheap===.8?'cheap':'';
+  document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===on));}
+function runIsland(){readP();const o=simulate(P);sim=o.rows;EV=o.ev;renderLog();renderYear();drawIsland();}
+function renderLog(){$('log').innerHTML=EV.length?EV.map(e=>`<li class="${e[2]?'cr':''}"><b>Year ${e[0]}</b>${esc(e[1])}</li>`).join(''):'<li>No crisis occurred in this period.</li>';}
+function renderYear(){
+  const r=sim[sel];$('o-year').textContent='Year '+r.t;$('year').value=r.t;
+  const nC=sim.slice(0,sel+1).filter(x=>x.crisis).length;
+  $('kpis').innerHTML=[['Rate of profit',pct(r.r),r.crisis],['Unemployment rate',pct(r.u),0],['Organic composition',f(r.cv,1)+'×',0],['Rate of exploitation',pct(r.sv,0),0],['Crises so far',nC,nC>0]].map(k=>`<div class="kpi ${k[2]?'hot':''}"><b>${k[1]}</b><span>${k[0]}</span></div>`).join('');
+  $('ledger-h').textContent=`Ledger, year ${r.t}${r.crisis?' (crisis year)':''}`;
+  const L=[['Working population',f(r.L,1)+' people'],['Workers employed',f(r.N,1)+' people'],['Wage per worker',f(r.w,1)],['Value of labour-power (subsistence)',f(r.vlp,1)],['Machinery and materials per worker',f(r.k,0)],['Constant capital c',f(r.c)],['Variable capital v (wages)',f(r.v)],['New value v + s',f(r.nv)],['Surplus-value s',f(r.s)],['Total capital (incl. idle)',f(r.K)],['Idle capital',f(r.idle)],['Rate of profit s ÷ total capital',pct(r.r)]];
+  if(r.crisis)L.push(['Unsold commodities',f(r.unsold)],['Capital destroyed',f(r.destroyed)]);
+  $('ledger').innerHTML='<thead><tr><th>Item</th><th>Units of value</th></tr></thead><tbody>'+L.map(x=>`<tr${/Unsold|destroyed/.test(x[0])?' class="cr"':''}><td>${x[0]}</td><td class="num">${x[1]}</td></tr>`).join('')+'</tbody>';
+  drawIsland();
+}
+function drawIsland(){
+  if($('v-island').classList.contains('hidden')||!sim.length)return;
+  const xs=W=>W<520?20:10,xl=i=>(i===0?'Yr 1':sim[i].t);
+  chart($('ch1'),T,[{d:sim.map(r=>Math.max(0,r.u)),c:'var(--ink)',w:1.6},{d:sim.map(r=>Math.max(0,r.r)),c:'var(--brick)'}],{fmt:v=>f(v*100)+'%',xl,xstep:W=>W<520?20:10,bands:sim.map(r=>r.crisis),cur:sel});
+  chart($('ch2'),T,[{d:sim.map(r=>r.cv),c:'var(--brick)'},{d:sim.map(r=>r.sv),c:'var(--blue)'}],{fmt:v=>f(v,v<10&&v%1?1:0),xl,xstep:xs,bands:sim.map(r=>r.crisis),cur:sel});
+}
+['sigma','gL','beta','rMin','mRate','cheap','mech'].forEach(id=>$(id).addEventListener('input',runIsland));
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const p=presets[b.dataset.p];if('mech'in p)$('mech').checked=p.mech;if(p.mRate)$('mRate').value=p.mRate;if(p.cheap!=null)$('cheap').value=p.cheap;runIsland();}));
+$('year').addEventListener('input',()=>{sel=+$('year').value-1;renderYear();});
+let timer=null;
+$('play').addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='Play';return;}
+  if(sel>=T-1)sel=0;$('play').textContent='Pause';
+  timer=setInterval(()=>{sel++;renderYear();if(sel>=T-1){clearInterval(timer);timer=null;$('play').textContent='Play';}},matchMedia('(prefers-reduced-motion: reduce)').matches?40:220);});
+
+/* ---------- a sectors ---------- */
+function sectors(m2,strat,rec){
+  let X1=60,X2=30,i1=0,i2=0,pp1=10,pp2=5;const rows=[];
+  const cons=(pp,base)=>Math.max(base,pp);
+  const plan=(X,D,i)=>Math.max(0,X+.6*((D-.5*i)-X));
+  for(let yr=1;yr<=8;yr++){
+    const ratio=yr===1?m2/20:(rec?1:m2/20),M2=(2/3)*X2*ratio;
+    const D1=(2/3)*X1+M2,a1=X1+i1,s1=Math.min(a1,D1);i1=a1-s1;const p1=s1-(5/6)*X1;
+    const D2=X1/6+cons(pp1,5)+X2/6+cons(pp2,2.5),a2=X2+i2,s2=Math.min(a2,D2);i2=a2-s2;const p2=s2-(5/6)*X2;
+    rows.push({yr,X1,M2,D1,s1,i1,p1,X2,D2,s2,i2,p2});pp1=p1;pp2=p2;
+    X1=(strat==='gamble'&&yr===1)?60:plan(X1,D1,i1);X2=plan(X2,D2,i2);
+  }
+  return rows;
+}
+function runSectors(){
+  const m2=+$('m2').value,st=$('strat').value,rec=$('recover').checked;$('o-m2').textContent=m2+' bn';
+  const R=sectors(m2,st,rec),last=R[R.length-1],mx=Math.max(...R.map(r=>r.X1+r.i1));
+  $('sbars').innerHTML='<div class="row key"><span></span><span>Dark = sold, red = piled up as inventory</span><span></span></div>'+R.map(r=>`<div class="row"><span>Year ${r.yr} · output ${f(r.X1,1)}</span><span class="track"><span class="seg" style="width:${r.s1/mx*100}%;background:var(--ink)"></span><span class="seg" style="width:${r.i1/mx*100}%;background:var(--brick)"></span></span><span class="v">${f(r.i1,1)} stock</span></div>`).join('');
+  $('stab').innerHTML='<thead><tr><th>Year</th><th>Dept. II buys machinery</th><th>Dept. I output</th><th>Dept. I sales</th><th>Dept. I inventory</th><th>Dept. I profit</th><th>Dept. II output</th><th>Dept. II sales</th><th>Dept. II inventory</th></tr></thead><tbody>'+R.map(r=>`<tr class="${r.i1>.05||r.i2>.05?'cr':''}"><td>Year ${r.yr}</td>${[r.M2,r.X1,r.s1,r.i1,r.p1,r.X2,r.s2,r.i2].map(v=>`<td class="num">${f(v,1)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  const job=(1-last.X1/60)*100;
+  let say;
+  if(m2===20)say='Department II buys its usual 20 bn of machinery. Exchange between the two departments balances exactly, and everything is sold every year.';
+  else if(rec)say=`Department II resumes its purchases in year 2. ${st==='gamble'?`The machinery capitalists who gambled sell ${f(R[1].s1,1)} bn in year 2 and win their bet for now. `:''}But the sales lost in year 1 have already shrunk incomes and orders on both sides: by year 8 Department I is at ${f(last.X1,1)} bn and Department II at ${f(last.X2,1)} bn, stuck below the original levels (60 and 30). Nothing in the model pulls the economy back to where it started.`;
+  else say=`Department II keeps buying less, and Department I ${st==='gamble'?`keeps producing as usual in year 2, piling up ${f(R[1].i1,1)} bn of inventory, and is then forced to cut back even faster`:'cuts output at once'}. Lower incomes for workers and capitalists leave consumer goods unsold, so Department II buys even less machinery. By year 8 Department I’s output is down to ${f(last.X1,1)} bn (employment down by about ${f(job,0)}%), and Department II’s to ${f(last.X2,1)} bn.`;
+  $('ssay').textContent=say;
+}
+['m2','strat','recover'].forEach(id=>$(id).addEventListener('input',runSectors));
+
+/* ---------- b demand ---------- */
+function demand(W,C,mode){const s=100-W;const I=mode==='tugan'?Math.max(0,s-C):Math.max(0,(s-C)*Math.min(1,(W/50)**1.5));return {W,C,I,s,gap:Math.max(0,100-W-C-I)};}
+function runDemand(){
+  const W=+$('wage').value,C=+$('cc').value,mode=$('imode').value;$('o-wage').textContent=W+' bn';$('o-cc').textContent=C+' bn';
+  const d=demand(W,C,mode);
+  const seg=(v,c)=>`<span class="seg" style="width:${v}%;background:${c}"></span>`;
+  $('dbars').innerHTML=`<div class="row"><span>Produced</span><span class="track">${seg(100,'var(--mute)')}</span><span class="v">100</span></div>
+<div class="row"><span>Bought by workers</span><span class="track">${seg(d.W,'var(--ink)')}</span><span class="v">${f(d.W)}</span></div>
+<div class="row"><span>Capitalists consume</span><span class="track">${seg(d.C,'var(--blue)')}</span><span class="v">${f(d.C)}</span></div>
+<div class="row"><span>Capitalists invest</span><span class="track">${seg(d.I,'var(--blue)')}</span><span class="v">${f(d.I,1)}</span></div>
+<div class="row"><span>Unsold</span><span class="track">${seg(d.gap,'var(--brick)')}</span><span class="v" style="color:var(--brick)">${f(d.gap,1)}</span></div>`;
+  $('dsay').textContent=mode==='tugan'?`Profit is ${d.s} bn. Capitalists consume ${C} bn and invest all the remaining ${d.s-C} bn, so demand comes to exactly 100. Tugan-Baranovsky’s point: as long as capitalists are willing to invest, low wages do not by themselves leave goods unsold. The question becomes why they are willing to invest.`
+   :d.gap<.05?`With wages at ${W} bn the consumer market is large enough: capitalists invest the full ${f(d.I,1)} bn and every commodity is sold.`
+   :`Wages are pushed down to ${W} bn and profit rises to ${d.s} bn, but the consumer market shrinks. Capitalists invest only ${f(d.I,1)} bn (${f(d.s-C,1)} bn would be needed), so ${f(d.gap,1)} bn of commodities go unsold.`;
+  drawDemand();
+}
+function drawDemand(){if($('v-demand').classList.contains('hidden'))return;const C=+$('cc').value,mode=$('imode').value,ws=[];for(let w=30;w<=70;w++)ws.push(w);
+  chart($('ch3'),ws.length,[{d:ws.map(w=>demand(w,C,mode).gap),c:'var(--brick)'}],{ymax:Math.max(5,...ws.map(w=>demand(w,C,mode).gap))*1.12,fmt:v=>f(v),xl:i=>ws[i],xstep:W=>W<520?10:5,cur:+$('wage').value-30});}
+['wage','cc','imode'].forEach(id=>$(id).addEventListener('input',runDemand));
+
+function redrawAll(){drawIsland();drawDemand();}
+$('theme').addEventListener('click',()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,t=dark?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('theme',t);}catch(e){}redrawAll();});
+document.querySelectorAll('a[hreflang]').forEach(a=>a.addEventListener('click',()=>{a.href=a.getAttribute('href').split('#')[0]+location.hash;}));
+const tocB=[...document.querySelectorAll('.toc [data-go]')];
+let spyQ=0;function spy(){spyQ=0;if($('v-theory').classList.contains('hidden'))return;let cur=tocB[0];for(const b of tocB){const t=$(b.dataset.go);if(t&&t.getBoundingClientRect().top<innerHeight*.3)cur=b;}tocB.forEach(b=>b.classList.toggle('on',b===cur));}
+addEventListener('scroll',()=>{if(!spyQ)spyQ=requestAnimationFrame(spy);},{passive:true});
+const ro=new ResizeObserver(redrawAll);['ch1','ch2','ch3'].forEach(id=>ro.observe($(id)));
+runIsland();runSectors();runDemand();show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

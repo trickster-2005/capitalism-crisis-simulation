@@ -9,7 +9,9 @@
 | b 消費不足（誰來買） | 工資總額、老闆消費與投資方式如何決定賣不掉的商品 | 《資本論》III 第 30 章；II 第 20 章；Luxemburg (1913) |
 | 理論與出處 | 四種理論、與其他體系的互動、資本主義的應對、批評與完整書目 | 見下方與頁面內文獻 |
 
-整個模擬器就是一個 `index.html`，不需要安裝或建置，用瀏覽器直接打開即可。
+整個模擬器就是一個 `index.html`（中文）加上 `en/index.html`（英文版），不需要安裝或建置，用瀏覽器直接打開即可。頁面右上角可切換中英文與深淺色。
+
+> **English:** an English edition is at [`en/index.html`](en/index.html). Marxist terms follow the standard English translations of *Capital* (Moore & Aveling; Fowkes; Fernbach): surplus-value, labour-power, organic composition of capital, Departments I and II, realization and valorization, the tendency of the rate of profit to fall, counteracting factors, industrial reserve army. Volume I chapters use the English numbering (German numbering in parentheses).
 
 ## 理論摘要
 
@@ -56,3 +58,5 @@
 - 單位是「萬元」或「億元」的價值，模型刻意簡化，用來理解各理論的邏輯，不是預測真實經濟。產量調整、投資公式、工資反應等參數是模型的簡化假設，不是出自原典。
 - 每一年的計算步驟寫在「c＋d」分頁底部的「模型怎麼算」。
 - 字型從 Google Fonts 載入；離線時會改用系統字型，功能不受影響。
+- 中英文兩個檔案的模擬程式碼相同、只有文字不同；修改模型時請兩邊一起改。
+- 英文版術語對照：剩餘價值 surplus-value、勞動力 labour-power、有機構成 organic composition of capital、剝削率 rate of exploitation（＝剩餘價值率 rate of surplus-value）、第 I／II 部類 Department I / II、價值的實現 realization、價值增殖 valorization、利潤率趨向下降 tendency of the rate of profit to fall、起反作用的因素 counteracting factors、產業後備軍 industrial reserve army、相對過剩人口 relative surplus population、資本集中 centralization of capital。

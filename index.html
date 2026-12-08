@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>資本主義危機模擬器</title>
+<meta name="description" content="用簡化的數字模型操作馬克思主義的四種危機理論：比例失調、消費不足、過度積累、利潤率趨向下降。">
+<link rel="alternate" hreflang="zh-Hant" href="./">
+<link rel="alternate" hreflang="en" href="en/">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Schibsted+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -13,89 +17,143 @@
    COLOUR stone ground, black ink, brick red for profit and crises, white panels
    TYPE Schibsted Grotesk for numerals and titles, Noto Sans TC for Chinese
    LAYOUT laptop: controls column left, chart + ledger right; phone: title, chart, controls, ledger */
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--panel:light-dark(#ffffff,#221f1c);--mute:light-dark(#5d5852,#a7a097);--line:light-dark(#d6d1ca,#3a3531);--brick:light-dark(#c8371e,#ea5a3f);--blue:light-dark(#1f4e8c,#86b0e6);--band:light-dark(rgba(200,55,30,.10),rgba(234,90,63,.16))}
+:root{color-scheme:light dark;--bg:light-dark(#e9e6e1,#151311);--ink:light-dark(#141210,#ece8e2);--panel:light-dark(#ffffff,#201d1a);--mute:light-dark(#5d5852,#a7a097);--line:light-dark(#d9d4cd,#36312d);--brick:light-dark(#c8371e,#ea5a3f);--blue:light-dark(#1f4e8c,#86b0e6);--band:light-dark(rgba(200,55,30,.10),rgba(234,90,63,.16));--soft:light-dark(#f4f2ee,#1a1816);--r:12px;--gap:20px}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-header{border-bottom:3px solid var(--ink)}
-h1{font:700 clamp(30px,4.4vw,46px)/1.08 "Schibsted Grotesk","Noto Sans TC",sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
-h2{font:700 20px/1.3 "Noto Sans TC",sans-serif;margin:0 0 8px}
-.lede{color:var(--mute);margin:0;max-width:70ch}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-nav button{font:500 15px "Noto Sans TC",sans-serif;min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:6px;cursor:pointer}
+header.band{padding-bottom:0;border-bottom:3px solid var(--ink)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.eyebrow{font:700 12px/1 "Schibsted Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--brick);margin:0 0 10px}
+h1{font:700 clamp(30px,4.4vw,48px)/1.08 "Schibsted Grotesk","Noto Sans TC",sans-serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font:700 19px/1.3 "Noto Sans TC","Schibsted Grotesk",sans-serif;margin:0 0 12px}
+.lede{color:var(--mute);margin:0;max-width:68ch;text-wrap:pretty}
+.tools{display:flex;gap:8px;flex:none}
+.tool{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:500 14px "Schibsted Grotesk","Noto Sans TC",sans-serif;min-height:40px;min-width:40px;padding:6px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;cursor:pointer;text-decoration:none}
+.tool:hover{border-color:var(--ink)}
+.tool svg{width:18px;height:18px}
+nav{position:relative;display:flex;gap:4px;margin-top:26px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{display:flex;align-items:center;gap:10px;font:500 15px "Noto Sans TC","Schibsted Grotesk",sans-serif;min-height:48px;padding:10px 18px 12px;border:0;border-radius:10px 10px 0 0;background:transparent;color:var(--mute);cursor:pointer;white-space:nowrap;position:relative;flex:none}
+nav button:hover{color:var(--ink);background:color-mix(in srgb,var(--panel) 55%,transparent)}
 nav button[aria-selected=true]{background:var(--ink);color:var(--bg)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
-.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
-.ctl{margin-bottom:14px}
-.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:4px}
+nav .tag{font:700 12px/1 "Schibsted Grotesk",sans-serif;padding:5px 7px;border-radius:5px;background:color-mix(in srgb,currentColor 14%,transparent);letter-spacing:.02em}
+nav button[aria-selected=true] .tag{background:var(--brick);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.grid{display:grid;grid-template-columns:310px minmax(0,1fr);gap:var(--gap);align-items:start}
+.stack{display:grid;gap:var(--gap);align-content:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.ctlp h2{display:flex;align-items:flex-start;gap:8px}
+.ctlp h2::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--brick);flex:none;margin-top:.5em}
+.sub{font:700 12px/1 "Schibsted Grotesk","Noto Sans TC",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:20px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+.ctl{margin-bottom:16px}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;margin-bottom:2px}
 .ctl output{font:700 15px "Schibsted Grotesk",sans-serif;white-space:nowrap}
-.ctl small{display:block;color:var(--mute);font-size:13px;line-height:1.45;margin-top:2px}
-input[type=range]{width:100%;accent-color:var(--brick);height:28px}
+.ctl small{display:block;color:var(--mute);font-size:12.5px;line-height:1.45;margin-top:2px}
+input[type=range]{width:100%;accent-color:var(--brick);height:28px;margin:2px 0}
+input[type=range]:disabled{opacity:.4}
+select{width:100%;font:15px "Noto Sans TC","Schibsted Grotesk",sans-serif;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);margin-top:4px}
+.presets{display:grid;gap:6px;margin-bottom:4px}
+.presets .btn{text-align:left;display:flex;align-items:center;gap:10px}
+.presets .btn::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--line);flex:none}
+.presets .btn[aria-pressed=true]{border-color:var(--ink)}
+.presets .btn[aria-pressed=true]::before{border:4px solid var(--brick)}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
-.btn{font:500 14px "Noto Sans TC",sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:6px;cursor:pointer}
-.btn.pri{background:var(--brick);border-color:var(--brick);color:#fff}
-.chk{display:flex;align-items:center;gap:8px;font-size:14px;min-height:36px}
-.chk input{width:20px;height:20px;accent-color:var(--brick)}
-.fig{position:relative;min-height:300px}
-.fig.sm{min-height:200px}
+.btn{font:500 14px "Noto Sans TC","Schibsted Grotesk",sans-serif;min-height:42px;padding:8px 14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--brick);border-color:var(--brick);color:#fff;min-width:5.5em}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;min-height:40px;margin-bottom:8px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--brick);margin:0}
+.fig{position:relative;min-height:320px}
+.fig.sm{min-height:210px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{font:13px "Schibsted Grotesk",sans-serif;fill:var(--mute)}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:0 0 6px}
-.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin:0 0 14px}
-.kpi{border-top:3px solid var(--ink);padding-top:6px}
-.kpi b{display:block;font:700 clamp(22px,3vw,30px)/1.1 "Schibsted Grotesk",sans-serif;white-space:nowrap}
+svg text{font:12.5px "Schibsted Grotesk",sans-serif;fill:var(--mute)}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin:0 0 10px}
+.phead h2{margin:0;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mute);margin:0}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;border-top:4px solid var(--ink)}
+.kpi b{display:block;font:700 clamp(22px,2.4vw,30px)/1.1 "Schibsted Grotesk",sans-serif;white-space:nowrap}
 .kpi span{font-size:13px;color:var(--mute)}
-.kpi.hot{border-color:var(--brick)}.kpi.hot b{color:var(--brick)}
+.kpi.hot{border-top-color:var(--brick)}.kpi.hot b{color:var(--brick)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
-thead th{border-bottom:2px solid var(--ink);font-weight:500}
+thead th{border-bottom:2px solid var(--ink);font-weight:500;font-size:13px;color:var(--mute)}
+tbody tr:hover td{background:var(--soft)}
 td.num{font-family:"Schibsted Grotesk",sans-serif;font-variant-numeric:tabular-nums}
 tr.cr td{color:var(--brick)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px}
-.log{list-style:none;margin:0;padding:0;font-size:14px;max-height:340px;overflow:auto}
-.log li{padding:6px 0;border-bottom:1px solid var(--line)}
-.log li b{font-family:"Schibsted Grotesk",sans-serif;margin-right:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap)}
+.log{list-style:none;margin:0;padding:0;font-size:14px;max-height:420px;overflow:auto}
+.log li{padding:8px 0 8px 12px;border-bottom:1px solid var(--line);border-left:3px solid transparent}
+.log li.cr{border-left-color:var(--brick)}
+.log li b{font-family:"Schibsted Grotesk","Noto Sans TC",sans-serif;margin-right:8px;white-space:nowrap}
 .log li.cr b{color:var(--brick)}
-.note{font-size:13px;color:var(--mute);margin:10px 0 0}
-.yr{display:flex;align-items:center;gap:10px;margin-top:8px}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.yr{display:flex;align-items:center;gap:12px;margin-top:10px}
 .yr input{flex:1}
-.bars .row{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
-.bars .track{height:26px;background:var(--bg);border-radius:4px;display:flex;overflow:hidden}
+.yr output{font:700 15px "Schibsted Grotesk","Noto Sans TC",sans-serif;white-space:nowrap;min-width:4.5em;text-align:right}
+.bars .row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.bars .row.key{color:var(--mute);font-size:13px}
+.bars .track{height:24px;background:var(--soft);border-radius:5px;display:flex;overflow:hidden}
 .bars .seg{height:100%}
-.bars .v{text-align:right;font-family:"Schibsted Grotesk",sans-serif;white-space:nowrap}
-.say{font-size:16px;margin:12px 0 0;padding:12px 14px;border-left:4px solid var(--brick);background:var(--bg);border-radius:0}
-a{color:var(--brick)}
-.prose{max-width:980px}
-.prose h2{font:700 26px/1.25 "Noto Sans TC",sans-serif;margin:44px 0 10px;padding-top:14px;border-top:2px solid var(--ink);scroll-margin-top:16px}
-.prose h3{font-size:17px;margin:22px 0 6px}
-.prose p,.prose li{max-width:75ch}
-.prose li{margin:4px 0}
-.prose table{margin:10px 0 6px}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
-.txt th,.txt td{white-space:normal;text-align:left;vertical-align:top;min-width:6.5em}
-.src{font-size:14px;color:var(--mute)}
+.bars .v{text-align:right;font-family:"Schibsted Grotesk",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.say{font-size:15.5px;margin:14px 0 0;padding:14px 16px;border-left:4px solid var(--brick);background:var(--soft);border-radius:0 8px 8px 0}
+a{color:var(--brick);text-underline-offset:2px}
+details.panel summary{cursor:pointer;min-height:32px;font-weight:700;list-style-position:outside}
+details.panel ol{font-size:15px;margin:12px 0 0;padding-left:1.3em}
+details.panel li{margin:6px 0}
+.basis h2{font-size:16px}
 .basis p{margin:0 0 8px;max-width:80ch}
+.basis p:last-child{margin-bottom:0}
+.doc{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start}
+.toc{position:sticky;top:16px;display:flex;flex-direction:column;gap:2px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.toc .sub{margin:0 0 8px;padding:0;border:0}
+.toc button{font:500 14px "Noto Sans TC","Schibsted Grotesk",sans-serif;text-align:left;padding:7px 10px;border:0;border-radius:6px;background:transparent;color:var(--mute);cursor:pointer;border-left:2px solid transparent}
+.toc button:hover{color:var(--ink);background:var(--soft)}
+.toc button.on{color:var(--ink);border-left-color:var(--brick);background:var(--soft)}
+.prose{max-width:860px}
+.prose>.lede{font-size:18px;color:var(--ink);padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--brick);border-radius:0 var(--r) var(--r) 0;max-width:none}
+.prose h2{font:700 26px/1.25 "Noto Sans TC","Schibsted Grotesk",sans-serif;margin:48px 0 12px;padding-top:16px;border-top:2px solid var(--ink)}
+.prose h3{font-size:16px;margin:24px 0 6px;color:var(--brick)}
+.prose p,.prose li{max-width:75ch}
+.prose li{margin:5px 0}
+.prose .scroll{margin:14px 0 8px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:4px 8px}
+.prose table{margin:0}
+.txt th,.txt td{white-space:normal;text-align:left;vertical-align:top;min-width:6.5em}
+.txt tbody tr:last-child td{border-bottom:0}
+.src{font-size:14px;color:var(--mute)}
+footer.band{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding-top:24px;padding-bottom:32px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 .hidden{display:none}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.grid>.panel.ctlp{order:2}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1180px){nav .ext{display:none}}
+@media(max-width:1060px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.doc{grid-template-columns:minmax(0,1fr);gap:24px}.toc{position:static;flex-direction:row;flex-wrap:wrap}.toc .sub{width:100%}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.ctlp{order:2}.two{grid-template-columns:minmax(0,1fr)}.top{flex-direction:column-reverse}.tools{align-self:flex-end}}
+@media(max-width:520px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:last-child{grid-column:1/-1}nav{margin-left:calc(-1*max(4vw,16px));margin-right:calc(-1*max(4vw,16px));padding:0 max(4vw,16px)}.bars .row{grid-template-columns:7.5em minmax(0,1fr) 4.5em;font-size:13px}.panel{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
+<div class="top"><div>
+<p class="eyebrow">Marxian Crisis Theory · Simulator</p>
 <h1>資本主義危機模擬器</h1>
 <p class="lede">用我們討論過的數字，把四種危機理論做成可以操作的小模型。單位都是「萬元」或「億元」的價值，模型刻意簡化，用來理解邏輯，不是預測真實經濟。理論說明與文獻出處見「理論與出處」分頁。</p>
-<nav role="tablist">
-<button role="tab" data-v="island" aria-selected="true">c＋d　積累循環（百人小島）</button>
-<button role="tab" data-v="sectors" aria-selected="false">a　比例失調（兩大部類）</button>
-<button role="tab" data-v="demand" aria-selected="false">b　消費不足（誰來買）</button>
-<button role="tab" data-v="theory" aria-selected="false">理論與出處</button>
+</div>
+<div class="tools">
+<a class="tool" id="lang" href="en/" hreflang="en" lang="en" title="Switch to English">EN</a>
+<button class="tool" id="theme" type="button" aria-label="切換深淺色" title="切換深淺色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+</div></div>
+<nav role="tablist" aria-label="模擬分頁">
+<button role="tab" data-v="island" aria-selected="true"><span class="tag">c＋d</span>積累循環<span class="ext">（百人小島）</span></button>
+<button role="tab" data-v="sectors" aria-selected="false"><span class="tag">a</span>比例失調<span class="ext">（兩大部類）</span></button>
+<button role="tab" data-v="demand" aria-selected="false"><span class="tag">b</span>消費不足<span class="ext">（誰來買）</span></button>
+<button role="tab" data-v="theory" aria-selected="false"><span class="tag">§</span>理論與出處</button>
 </nav>
 </div></header>
 
@@ -105,47 +163,51 @@ a{color:var(--brick)}
 <div class="grid">
 <div class="panel ctlp">
 <h2>情境</h2>
-<div class="btns" style="margin-bottom:14px">
-<button class="btn" data-p="c">只有 c：不換機器</button>
-<button class="btn" data-p="cd">c＋d：持續機械化</button>
-<button class="btn" data-p="cheap">機器大幅變便宜</button>
+<div class="presets" role="group" aria-label="情境">
+<button class="btn" data-p="c" aria-pressed="false">只有 c：不換機器</button>
+<button class="btn" data-p="cd" aria-pressed="true">c＋d：持續機械化</button>
+<button class="btn" data-p="cheap" aria-pressed="false">機器大幅變便宜</button>
 </div>
+<p class="sub">資本家與工人</p>
 <div class="ctl"><label for="sigma">資本家自己花掉的利潤 <output id="o-sigma"></output></label><input type="range" id="sigma" min="0.2" max="0.9" step="0.05" value="0.5"><small>其餘全部拿去再投資（積累）</small></div>
 <div class="ctl"><label for="gL">勞動人口每年成長 <output id="o-gL"></output></label><input type="range" id="gL" min="0" max="0.04" step="0.005" value="0.01"></div>
 <div class="ctl"><label for="beta">工人議價力 <output id="o-beta"></output></label><input type="range" id="beta" min="0.5" max="4" step="0.5" value="2"><small>失業率低於 10% 時，工資被搶高的速度</small></div>
 <div class="ctl"><label for="rMin">老闆願意投資的最低利潤率 <output id="o-rMin"></output></label><input type="range" id="rMin" min="0.06" max="0.16" step="0.005" value="0.12"><small>利潤率跌破這條線，就停止投資、爆發危機</small></div>
+<p class="sub">技術變遷</p>
 <label class="chk"><input type="checkbox" id="mech" checked>持續換機器（機械化）</label>
 <div class="ctl"><label for="mRate">每人配備的機器每年增加 <output id="o-mRate"></output></label><input type="range" id="mRate" min="0.005" max="0.05" step="0.005" value="0.02"><small>缺工時（失業率 &lt; 5%）會加速 2.5 倍</small></div>
 <div class="ctl"><label for="cheap">機器本身變便宜的程度 <output id="o-cheap"></output></label><input type="range" id="cheap" min="0" max="0.9" step="0.1" value="0.3"><small>反作用力：機器變多，但價值增加得比較慢</small></div>
 </div>
 
-<div>
+<div class="stack">
 <div class="kpis" id="kpis"></div>
 <div class="panel">
-<div class="legend"><span><i style="background:var(--brick)"></i>利潤率</span><span><i style="background:var(--ink)"></i>失業率</span><span><i style="background:var(--band);height:12px"></i>危機年</span></div>
+<div class="phead"><h2>利潤率與失業率</h2><div class="legend"><span><i style="background:var(--brick)"></i>利潤率</span><span><i style="background:var(--ink)"></i>失業率</span><span><i style="background:var(--band);height:12px"></i>危機年</span></div></div>
 <div class="fig" id="ch1"><svg aria-label="利潤率與失業率逐年變化"></svg></div>
-<div class="yr"><button class="btn pri" id="play">播放</button><input type="range" id="year" min="1" max="60" value="60" aria-label="查看年份"><output id="o-year" style="font:700 15px 'Schibsted Grotesk';white-space:nowrap"></output></div>
+<div class="yr"><button class="btn pri" id="play">播放</button><input type="range" id="year" min="1" max="60" value="60" aria-label="查看年份"><output id="o-year"></output></div>
 </div>
-<div class="panel" style="margin-top:20px">
-<div class="legend"><span><i style="background:var(--brick)"></i>有機構成 c/v（倍）</span><span><i style="background:var(--blue)"></i>剝削率 s/v（倍）</span></div>
+<div class="panel">
+<div class="phead"><h2>資本有機構成與剝削率</h2><div class="legend"><span><i style="background:var(--brick)"></i>有機構成 c/v（倍）</span><span><i style="background:var(--blue)"></i>剝削率 s/v（倍）</span></div></div>
 <div class="fig sm" id="ch2"><svg aria-label="有機構成與剝削率逐年變化"></svg></div>
 </div>
 </div>
 </div>
 
+<div class="stack" style="margin-top:var(--gap)">
 <div class="two">
 <div class="panel"><h2 id="ledger-h">帳本</h2><div class="scroll"><table id="ledger"></table></div>
 <p class="note">每個工人一年固定創造 100 萬新價值，不論機器多寡。機器越多，只是東西越多、每件越便宜。</p></div>
 <div class="panel"><h2>大事記</h2><ul class="log" id="log"></ul></div>
 </div>
-<details class="panel" style="margin-top:20px"><summary style="cursor:pointer;min-height:32px">模型怎麼算（每一年）</summary>
-<ol style="font-size:15px;margin:10px 0 0;padding-left:1.3em">
+<details class="panel"><summary>模型怎麼算（每一年）</summary>
+<ol>
 <li>總資本 ÷（每人機器＋每人工資）＝想雇用的人數，但不能超過勞動人口；雇不到人的資本就成為「閒置資本」。</li>
 <li>新價值＝雇用人數 × 100；剩餘價值＝新價值 − 工資總額；利潤率＝剩餘價值 ÷ 總資本（閒置的也算在內）。</li>
-<li>利潤率高於門檻：資本家把沒花掉的利潤全部再投資。低於門檻：停止投資，那部分商品賣不掉，閒置資本加上一成多的資本被消滅（倒閉、報廢），機器價值也跟著打折。</li>
+<li>利潤率高於門檻：資本家把沒花掉的利潤全部再投資。低於門檻：停止投資，那部分商品賣不掉，閒置資本再加上總資本的兩成以上被消滅（倒閉、報廢），機器價值也跟著打折。</li>
 <li>工資朝「勞動力價值」移動，失業率低時被搶高、高時被壓低。勞動力價值＝50 × 生活水準 ÷ 生產力，生產力隨機械化提高（生活必需品變便宜）。</li>
 </ol></details>
-<div class="panel basis" style="margin-top:20px"><h2>理論依據</h2><p><b>危機 c 過度積累：</b>勞動人口被雇光後，新價值撞到天花板，多投的資本生不出更多剩餘價值（《資本論》III 第 15 章第 3 節）；工資隨產業後備軍的大小波動（I 第 23 章，英譯本第 25 章）。</p><p><b>危機 d 利潤率趨向下降：</b>機械化抬高有機構成（III 第 13–15 章），「機器本身變便宜」對應第 14 章的反作用因素；這條規律是否成立仍有爭論（Okishio 1961；Heinrich 2013）。工資對失業率的反應參考 Goodwin（1967）的成長循環模型，參數是本模型的簡化假設。<a href="#theory">完整說明與文獻</a></p></div>
+<div class="panel basis"><h2>理論依據</h2><p><b>危機 c 過度積累：</b>勞動人口被雇光後，新價值撞到天花板，多投的資本生不出更多剩餘價值（《資本論》III 第 15 章第 3 節）；工資隨產業後備軍的大小波動（I 第 23 章，英譯本第 25 章）。</p><p><b>危機 d 利潤率趨向下降：</b>機械化抬高有機構成（III 第 13–15 章），「機器本身變便宜」對應第 14 章的反作用因素；這條規律是否成立仍有爭論（Okishio 1961；Heinrich 2013）。工資對失業率的反應參考 Goodwin（1967）的成長循環模型，參數是本模型的簡化假設。<a href="#theory">完整說明與文獻</a></p></div>
+</div>
 </section>
 
 <section id="v-sectors" class="hidden">
@@ -154,18 +216,18 @@ a{color:var(--brick)}
 <h2>衝擊</h2>
 <div class="ctl"><label for="m2">第 1 年民生業只買多少機器 <output id="o-m2"></output></label><input type="range" id="m2" min="10" max="20" step="1" value="15"><small>正常是 20 億</small></div>
 <label class="chk"><input type="checkbox" id="recover">第 2 年起民生業恢復正常採購</label>
-<div class="ctl" style="margin-top:10px"><label for="strat">機器業老闆的策略</label>
-<select id="strat" style="width:100%;font-size:16px;min-height:44px;padding:6px;border-radius:6px;border:1px solid var(--ink);background:var(--panel);color:var(--ink)">
+<div class="ctl"><label for="strat">機器業老闆的策略</label>
+<select id="strat">
 <option value="cut">立刻減產：按今年需求扣掉庫存</option>
 <option value="gamble">賭一把：第 2 年照樣生產 60</option>
 </select></div>
 <p class="note">起點：機器業 40c＋10v＋10s＝60 億；民生業 20c＋5v＋5s＝30 億。老闆的消費依去年的利潤決定（但有基本開銷）；產量每年只調整六成，並分兩年消化庫存。</p>
 </div>
-<div>
-<div class="panel"><div class="bars" id="sbars"></div><p class="say" id="ssay"></p></div>
-<div class="panel" style="margin-top:20px"><div class="scroll"><table id="stab"></table></div>
+<div class="stack">
+<div class="panel"><div class="phead"><h2>第 I 部類（機器業）逐年產量</h2></div><div class="bars" id="sbars"></div><p class="say" id="ssay"></p></div>
+<div class="panel"><div class="phead"><h2>兩大部類逐年帳（億）</h2></div><div class="scroll"><table id="stab"></table></div>
 <p class="note">模型沒有政府、信用、降價，所以只要民生業一直少買，下滑就不會自己停下。現實中這些因素會減緩或放大它。</p></div>
-<div class="panel basis" style="margin-top:20px"><h2>理論依據</h2><p><b>危機 a 比例失調：</b>以《資本論》II 第 20–21 章的再生產圖式為起點，機器業對應第 I 部類、民生業對應第 II 部類，交換條件是 I(v+s) = IIc。以比例失調解釋危機的代表是杜岡—巴拉諾夫斯基（1894）與希法亭《金融資本》（1910）第 16–20 章。產量調整與消化庫存的規則是本模型的簡化假設，不是出自原典。<a href="#theory">完整說明與文獻</a></p></div>
+<div class="panel basis"><h2>理論依據</h2><p><b>危機 a 比例失調：</b>以《資本論》II 第 20–21 章的再生產圖式為起點，機器業對應第 I 部類、民生業對應第 II 部類，交換條件是 I(v+s) = IIc。以比例失調解釋危機的代表是杜岡—巴拉諾夫斯基（1894）與希法亭《金融資本》（1910）第 16–20 章。產量調整與消化庫存的規則是本模型的簡化假設，不是出自原典。<a href="#theory">完整說明與文獻</a></p></div>
 </div>
 </div>
 </section>
@@ -177,28 +239,30 @@ a{color:var(--brick)}
 <div class="ctl"><label for="wage">工資總額 <output id="o-wage"></output></label><input type="range" id="wage" min="30" max="70" step="1" value="40"><small>剩下的就是利潤（剩餘價值）</small></div>
 <div class="ctl"><label for="cc">老闆自己消費 <output id="o-cc"></output></label><input type="range" id="cc" min="5" max="25" step="1" value="10"></div>
 <div class="ctl"><label for="imode">老闆怎麼決定投資</label>
-<select id="imode" style="width:100%;font-size:16px;min-height:44px;padding:6px;border-radius:6px;border:1px solid var(--ink);background:var(--panel);color:var(--ink)">
+<select id="imode">
 <option value="acc">看消費市場大小（消費不足論）</option>
 <option value="tugan">把剩下的利潤全部投資（杜岡的反駁）</option>
 </select></div>
 </div>
-<div>
-<div class="panel"><div class="bars" id="dbars"></div><p class="say" id="dsay"></p></div>
-<div class="panel" style="margin-top:20px">
-<div class="legend"><span><i style="background:var(--brick)"></i>賣不掉的商品（億）</span><span style="color:var(--mute)">橫軸：工資總額</span></div>
+<div class="stack">
+<div class="panel"><div class="phead"><h2>100 億商品由誰買走</h2></div><div class="bars" id="dbars"></div><p class="say" id="dsay"></p></div>
+<div class="panel">
+<div class="phead"><h2>工資總額與賣不掉的商品</h2><div class="legend"><span><i style="background:var(--brick)"></i>賣不掉的商品（億）</span><span>橫軸：工資總額（億）</span></div></div>
 <div class="fig sm" id="ch3"><svg aria-label="工資總額與賣不掉的商品"></svg></div>
 </div>
-<div class="panel basis" style="margin-top:20px"><h2>理論依據</h2><p><b>危機 b 消費不足：</b>馬克思在《資本論》III 第 30 章把群眾的貧窮與消費受限稱為一切現實危機的最終原因；盧森堡（1913）、Baran &amp; Sweezy（1966）延伸了這個說法。切換成「把剩下的利潤全部投資」就是杜岡與列寧的反駁；馬克思自己也在 II 第 20 章第 4 節批評消費不足論是同義反覆。「投資隨消費市場變化」的公式是本模型的簡化假設。<a href="#theory">完整說明與文獻</a></p></div>
+<div class="panel basis"><h2>理論依據</h2><p><b>危機 b 消費不足：</b>馬克思在《資本論》III 第 30 章把群眾的貧窮與消費受限稱為一切現實危機的最終原因；盧森堡（1913）、Baran &amp; Sweezy（1966）延伸了這個說法。切換成「把剩下的利潤全部投資」就是杜岡與列寧的反駁；馬克思自己也在 II 第 20 章第 4 節批評消費不足論是同義反覆。「投資隨消費市場變化」的公式是本模型的簡化假設。<a href="#theory">完整說明與文獻</a></p></div>
 </div>
 </div>
 </section>
 
 <section id="v-theory" class="hidden">
-<div class="prose">
-<p class="lede" style="color:var(--ink)">四種理論都把危機看成資本循環 M–C…P…C′–M′ 的斷裂，差別在斷在哪裡：a、b 斷在「東西賣不賣得掉」（價值的實現），c、d 斷在「賣掉之後賺得夠不夠」（價值的增殖）。</p>
+<div class="doc">
 <div class="toc" role="navigation" aria-label="本頁章節">
-<button class="btn" data-go="t-overview">總覽</button><button class="btn" data-go="t-basics">基本概念</button><button class="btn" data-go="t-a">a 比例失調</button><button class="btn" data-go="t-b">b 消費不足</button><button class="btn" data-go="t-c">c 過度積累</button><button class="btn" data-go="t-d">d 利潤率下降</button><button class="btn" data-go="t-links">互動機制</button><button class="btn" data-go="t-resp">資本主義的應對</button><button class="btn" data-go="t-critique">批評</button><button class="btn" data-go="t-refs">文獻</button>
+<p class="sub">本頁章節</p>
+<button data-go="t-overview">總覽</button><button data-go="t-basics">基本概念</button><button data-go="t-a">a 比例失調</button><button data-go="t-b">b 消費不足</button><button data-go="t-c">c 過度積累</button><button data-go="t-d">d 利潤率趨向下降</button><button data-go="t-links">與其他體系的互動</button><button data-go="t-resp">資本主義如何應對</button><button data-go="t-critique">批評與爭論</button><button data-go="t-refs">文獻</button>
 </div>
+<div class="prose">
+<p class="lede">四種理論都把危機看成資本循環 M–C…P…C′–M′ 的斷裂，差別在斷在哪裡：a、b 斷在「東西賣不賣得掉」（價值的實現），c、d 斷在「賣掉之後賺得夠不夠」（價值的增殖）。</p>
 
 <h2 id="t-overview">總覽</h2>
 <p>馬克思本人沒有寫出一套完整的危機理論，相關論述散在《資本論》三卷、《剩餘價值理論》與《政治經濟學批判大綱》。這四類的分法是後人整理的：Sweezy（1942）第 8–12 章把 a、b 歸為「實現危機」、d 歸為「利潤率危機」；c「過度積累」是 1970 年代以後常用的統括說法。</p>
@@ -405,9 +469,15 @@ a{color:var(--brick)}
 <li>Bernanke, Geithner &amp; Paulson，《Firefighting》（2019）</li>
 </ul>
 </div>
+</div>
 </section>
 
 </div></main>
+
+<footer class="band"><div class="wrap">
+<span>模型刻意簡化，用來理解各理論的邏輯，不是預測真實經濟。</span>
+<span><a href="en/" hreflang="en" lang="en">English version</a> · <a href="https://github.com/trickster-2005/capitalism-crisis-simulation">GitHub 原始碼</a></span>
+</div></footer>
 
 <script>
 {
@@ -417,7 +487,7 @@ const pct=(x,d=1)=>f(x*100,d)+'%';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const views=['island','sectors','demand','theory'];
-function show(v){if(!views.includes(v))v='island';const mn=document.querySelector('main');if(mn&&mn.getBoundingClientRect().top<0)mn.scrollIntoView();views.forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));redrawAll();}
+function show(v){if(!views.includes(v))v='island';const mn=document.querySelector('main');if(mn&&mn.getBoundingClientRect().top<0)mn.scrollIntoView();views.forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));redrawAll();const sb=document.querySelector('nav [aria-selected=true]');if(sb)sb.parentNode.scrollLeft=sb.offsetLeft-24;if(typeof spy==='function')spy();}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.v;show(b.dataset.v);}));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const t=$(b.dataset.go);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}));
@@ -467,7 +537,9 @@ function simulate(p){
 let EV=[];
 function readP(){['sigma','gL','beta','rMin','mRate','cheap'].forEach(k=>P[k]=+$(k).value);P.mech=$('mech').checked;
   $('o-sigma').textContent=pct(P.sigma,0);$('o-gL').textContent=pct(P.gL,1);$('o-beta').textContent=f(P.beta,1);$('o-rMin').textContent=pct(P.rMin,1);$('o-mRate').textContent=pct(P.mRate,1);$('o-cheap').textContent=pct(P.cheap,0);
-  ['mRate','cheap'].forEach(k=>$(k).disabled=!P.mech);}
+  ['mRate','cheap'].forEach(k=>$(k).disabled=!P.mech);
+  const on=!P.mech?'c':P.mRate===.02&&P.cheap===.3?'cd':P.mRate===.02&&P.cheap===.8?'cheap':'';
+  document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===on));}
 function runIsland(){readP();const o=simulate(P);sim=o.rows;EV=o.ev;renderLog();renderYear();drawIsland();}
 function renderLog(){$('log').innerHTML=EV.length?EV.map(e=>`<li class="${e[2]?'cr':''}"><b>第 ${e[0]} 年</b>${esc(e[1])}</li>`).join(''):'<li>這段期間沒有發生危機。</li>';}
 function renderYear(){
@@ -511,7 +583,7 @@ function sectors(m2,strat,rec){
 function runSectors(){
   const m2=+$('m2').value,st=$('strat').value,rec=$('recover').checked;$('o-m2').textContent=m2+' 億';
   const R=sectors(m2,st,rec),last=R[R.length-1],mx=Math.max(...R.map(r=>r.X1+r.i1));
-  $('sbars').innerHTML='<div class="row" style="color:var(--mute);font-size:13px"><span></span><span>機器業：深色＝賣出，紅色＝積成庫存</span><span></span></div>'+R.map(r=>`<div class="row"><span>第 ${r.yr} 年 產 ${f(r.X1,1)}</span><span class="track"><span class="seg" style="width:${r.s1/mx*100}%;background:var(--ink)"></span><span class="seg" style="width:${r.i1/mx*100}%;background:var(--brick)"></span></span><span class="v">${f(r.i1,1)} 庫存</span></div>`).join('');
+  $('sbars').innerHTML='<div class="row key"><span></span><span>深色＝賣出，紅色＝積成庫存</span><span></span></div>'+R.map(r=>`<div class="row"><span>第 ${r.yr} 年 產 ${f(r.X1,1)}</span><span class="track"><span class="seg" style="width:${r.s1/mx*100}%;background:var(--ink)"></span><span class="seg" style="width:${r.i1/mx*100}%;background:var(--brick)"></span></span><span class="v">${f(r.i1,1)} 庫存</span></div>`).join('');
   $('stab').innerHTML='<thead><tr><th>年</th><th>民生業買機器</th><th>機器業產量</th><th>機器業賣出</th><th>機器業庫存</th><th>機器業利潤</th><th>民生業產量</th><th>民生業賣出</th><th>民生業庫存</th></tr></thead><tbody>'+R.map(r=>`<tr class="${r.i1>.05||r.i2>.05?'cr':''}"><td>第 ${r.yr} 年</td>${[r.M2,r.X1,r.s1,r.i1,r.p1,r.X2,r.s2,r.i2].map(v=>`<td class="num">${f(v,1)}</td>`).join('')}</tr>`).join('')+'</tbody>';
   const job=(1-last.X1/60)*100;
   let say;
@@ -543,6 +615,11 @@ function drawDemand(){if($('v-demand').classList.contains('hidden'))return;const
 ['wage','cc','imode'].forEach(id=>$(id).addEventListener('input',runDemand));
 
 function redrawAll(){drawIsland();drawDemand();}
+$('theme').addEventListener('click',()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,t=dark?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('theme',t);}catch(e){}redrawAll();});
+document.querySelectorAll('a[hreflang]').forEach(a=>a.addEventListener('click',()=>{a.href=a.getAttribute('href').split('#')[0]+location.hash;}));
+const tocB=[...document.querySelectorAll('.toc [data-go]')];
+let spyQ=0;function spy(){spyQ=0;if($('v-theory').classList.contains('hidden'))return;let cur=tocB[0];for(const b of tocB){const t=$(b.dataset.go);if(t&&t.getBoundingClientRect().top<innerHeight*.3)cur=b;}tocB.forEach(b=>b.classList.toggle('on',b===cur));}
+addEventListener('scroll',()=>{if(!spyQ)spyQ=requestAnimationFrame(spy);},{passive:true});
 const ro=new ResizeObserver(redrawAll);['ch1','ch2','ch3'].forEach(id=>ro.observe($(id)));
 runIsland();runSectors();runDemand();show(location.hash.slice(1));
 }
