@@ -131,10 +131,55 @@ details.panel li{margin:6px 0}
 footer.band{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding-top:24px;padding-bottom:32px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 .hidden{display:none}
+.btn{min-height:44px}
+.tool{min-height:44px;min-width:44px}
+.chk{min-height:44px}
+input[type=range]{height:44px;margin:0}
+.toc button{min-height:44px}
+.grp{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.grp>.sub{margin:0 0 4px;padding:0;border:0}
+.gd{font-size:12.5px;color:var(--mute);margin:0 0 10px;line-height:1.5}
+.st{display:inline-block;font:700 11px/1 "Noto Sans TC","Schibsted Grotesk",sans-serif;padding:4px 6px;border-radius:4px;margin:0 4px;vertical-align:1px;white-space:nowrap}
+.st.o{background:color-mix(in srgb,var(--blue) 18%,transparent);color:var(--blue)}
+.st.a{background:color-mix(in srgb,var(--brick) 16%,transparent);color:var(--brick)}
+.legend i.dash{background:repeating-linear-gradient(90deg,var(--mute) 0 5px,transparent 5px 9px)}
+.exps{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5em,1fr));gap:8px}
+.exps .btn{text-align:left}
+.exps .btn[aria-pressed=true]{border-color:var(--brick);box-shadow:inset 4px 0 0 var(--brick)}
+.tog{gap:0}
+.tog .btn{border-radius:0}.tog .btn:first-child{border-radius:8px 0 0 8px}.tog .btn:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
+.tog .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#stab tbody tr{cursor:pointer}
+#stab tbody tr.sel td{background:color-mix(in srgb,var(--brick) 12%,transparent)}
+#stab.brief .fx{display:none}
+.bars .row.tot{border-top:1px dashed var(--line);padding-top:7px}
+details.more{margin-top:12px}
+details.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+details.more p{max-width:80ch}
+.intro>summary{font-size:18px}
+.intro h3{font-size:16px;margin:18px 0 6px;color:var(--brick)}
+.intro ul{padding-left:1.2em}
+.intro .say{font-size:15px}
+.introgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px}
+.cgrid{display:grid;grid-template-columns:8.5em minmax(0,1fr) minmax(0,1fr);gap:8px;margin:14px 0}
+.cell{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14.5px}
+.cell.h{background:transparent;border:0;font-weight:700;padding:6px 4px}
+.cell.h small{font-weight:400;color:var(--mute)}
+.cell.na{color:var(--mute);border-style:dashed;background:transparent}
+.prose.wide{max-width:none}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.ins h3{margin:0 0 6px;color:var(--ink)}
+.ins p{margin:0}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(22em,1fr));gap:14px}
+.gcard h3{margin:0 0 8px;font-size:17px;color:var(--ink)}
+.gcard dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:6px 12px;margin:0 0 14px;font-size:14.5px}
+.gcard dt{color:var(--mute)}
+.gcard dd{margin:0}
+[hidden]{display:none!important}
 @media(max-width:1180px){nav .ext{display:none}}
 @media(max-width:1060px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.doc{grid-template-columns:minmax(0,1fr);gap:24px}.toc{position:static;flex-direction:row;flex-wrap:wrap}.toc .sub{width:100%}}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.ctlp{order:2}.two{grid-template-columns:minmax(0,1fr)}.top{flex-direction:column-reverse}.tools{align-self:flex-end}}
-@media(max-width:520px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:last-child{grid-column:1/-1}nav{margin-left:calc(-1*max(4vw,16px));margin-right:calc(-1*max(4vw,16px));padding:0 max(4vw,16px)}.bars .row{grid-template-columns:7.5em minmax(0,1fr) 4.5em;font-size:13px}.panel{padding:16px}}
+@media(max-width:860px){.introgrid{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}.ctlp{order:2}.two{grid-template-columns:minmax(0,1fr)}.top{flex-direction:column-reverse}.tools{align-self:flex-end}}
+@media(max-width:520px){.cgrid{grid-template-columns:minmax(0,1fr)}.cgrid .cell.h[role=columnheader]{display:none}.gcards{grid-template-columns:minmax(0,1fr)}.gcard dl{grid-template-columns:minmax(0,1fr)}.gcard dt{margin-top:4px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:last-child{grid-column:1/-1}nav{margin-left:calc(-1*max(4vw,16px));margin-right:calc(-1*max(4vw,16px));padding:0 max(4vw,16px)}.bars .row{grid-template-columns:7.5em minmax(0,1fr) 4.5em;font-size:13px}.panel{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style>
 </head>
@@ -143,7 +188,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <div class="top"><div>
 <p class="eyebrow">Marxian Crisis Theory · Simulator</p>
 <h1>資本主義危機模擬器</h1>
-<p class="lede">用我們討論過的數字，把四種危機理論做成可以操作的小模型。單位都是「萬元」或「億元」的價值，模型刻意簡化，用來理解邏輯，不是預測真實經濟。理論說明與文獻出處見「理論與出處」分頁。</p>
+<p class="lede">用我們討論過的數字，把四種危機理論做成可以操作的小模型。單位都是「萬元」或「億元」的價值，模型刻意簡化，用來理解邏輯，不是預測真實經濟。每個分頁都有一鍵實驗，彙整在「實驗指南」；理論說明與文獻出處見「理論與出處」分頁。</p>
 </div>
 <div class="tools">
 <a class="tool" id="lang" href="en/" hreflang="en" lang="en" title="Switch to English">EN</a>
@@ -153,6 +198,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <button role="tab" data-v="island" aria-selected="true"><span class="tag">c＋d</span>積累循環<span class="ext">（百人小島）</span></button>
 <button role="tab" data-v="sectors" aria-selected="false"><span class="tag">a</span>比例失調<span class="ext">（兩大部類）</span></button>
 <button role="tab" data-v="demand" aria-selected="false"><span class="tag">b</span>消費不足<span class="ext">（誰來買）</span></button>
+<button role="tab" data-v="guide" aria-selected="false"><span class="tag">▶</span>實驗指南</button>
 <button role="tab" data-v="theory" aria-selected="false"><span class="tag">§</span>理論與出處</button>
 </nav>
 </div></header>
@@ -168,27 +214,72 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <button class="btn" data-p="cd" aria-pressed="true">c＋d：持續機械化</button>
 <button class="btn" data-p="cheap" aria-pressed="false">機器大幅變便宜</button>
 </div>
-<p class="sub">資本家與工人</p>
-<div class="ctl"><label for="sigma">資本家自己花掉的利潤 <output id="o-sigma"></output></label><input type="range" id="sigma" min="0.2" max="0.9" step="0.05" value="0.5"><small>其餘全部拿去再投資（積累）</small></div>
-<div class="ctl"><label for="gL">勞動人口每年成長 <output id="o-gL"></output></label><input type="range" id="gL" min="0" max="0.04" step="0.005" value="0.01"></div>
-<div class="ctl"><label for="beta">工人議價力 <output id="o-beta"></output></label><input type="range" id="beta" min="0.5" max="4" step="0.5" value="2"><small>失業率低於 10% 時，工資被搶高的速度</small></div>
-<div class="ctl"><label for="rMin">老闆願意投資的最低利潤率 <output id="o-rMin"></output></label><input type="range" id="rMin" min="0.06" max="0.16" step="0.005" value="0.12"><small>利潤率跌破這條線，就停止投資、爆發危機</small></div>
-<p class="sub">技術變遷</p>
+<div class="grp">
+<p class="sub">機器發展</p>
+<p class="gd">機器越多，同樣的剩餘價值要分攤到越大的本錢上（危機 d）。</p>
 <label class="chk"><input type="checkbox" id="mech" checked>持續換機器（機械化）</label>
-<div class="ctl"><label for="mRate">每人配備的機器每年增加 <output id="o-mRate"></output></label><input type="range" id="mRate" min="0.005" max="0.05" step="0.005" value="0.02"><small>缺工時（失業率 &lt; 5%）會加速 2.5 倍</small></div>
+<div class="ctl"><label for="mRate">每人配備的機器每年增加 <output id="o-mRate"></output></label><input type="range" id="mRate" min="0.005" max="0.05" step="0.005" value="0.02"></div>
 <div class="ctl"><label for="cheap">機器本身變便宜的程度 <output id="o-cheap"></output></label><input type="range" id="cheap" min="0" max="0.9" step="0.1" value="0.3"><small>反作用力：機器變多，但價值增加得比較慢</small></div>
+<label class="chk"><input type="checkbox" id="scarce" checked>缺工時加速機械化（×2.5）</label>
+<p class="gd">失業率低於 5% 時，機器增加速度乘以 2.5。<span class="st a">模型假設</span>對應「勞動稀缺誘發技術變遷」（Habakkuk 1962；Allen 2009），可以關掉比較。</p>
+</div>
+<div class="grp">
+<p class="sub">工人議價</p>
+<p class="gd">失業低時工資被搶高，失業高時被壓低（危機 c）。</p>
+<div class="ctl"><label for="beta">工人議價力 <output id="o-beta"></output></label><input type="range" id="beta" min="0.5" max="4" step="0.5" value="2"><small>失業率低於 10% 時，工資被搶高的速度。議價力只透過失業率影響工資，沒有算進工資提高帶來的需求（見 b 分頁）。</small></div>
+</div>
+<div class="grp">
+<p class="sub">勞動力</p>
+<p class="gd">勞動人口是積累的天花板；成長越快，越晚撞到。</p>
+<div class="ctl"><label for="gL">勞動人口每年成長 <output id="o-gL"></output></label><input type="range" id="gL" min="0" max="0.04" step="0.005" value="0.01"></div>
+</div>
+<div class="grp">
+<p class="sub">資本家行為</p>
+<p class="gd">花掉多少、要賺多少才肯投資，決定積累的速度與危機的時點。</p>
+<div class="ctl"><label for="sigma">資本家自己花掉的利潤 <output id="o-sigma"></output></label><input type="range" id="sigma" min="0.2" max="0.9" step="0.05" value="0.5"><small>其餘全部拿去再投資（積累）</small></div>
+<div class="ctl"><label for="th">投資門檻模式</label>
+<select id="th">
+<option value="fixed">固定門檻（預設）</option>
+<option value="rate">利率＋風險溢酬</option>
+<option value="minsky">債務推升（Minsky）</option>
+<option value="cb">央行救市</option>
+</select></div>
+<div class="ctl" data-th="fixed minsky cb"><label for="rMin">老闆願意投資的最低利潤率 <output id="o-rMin"></output></label><input type="range" id="rMin" min="0.06" max="0.16" step="0.005" value="0.12"><small>利潤率跌破這條線，就停止投資、爆發危機</small></div>
+<div class="ctl" data-th="rate"><label for="ir">利率 <output id="o-ir"></output></label><input type="range" id="ir" min="0" max="0.1" step="0.005" value="0.05"></div>
+<div class="ctl" data-th="rate"><label for="prem">風險溢酬 <output id="o-prem"></output></label><input type="range" id="prem" min="0" max="0.1" step="0.005" value="0.07"><small>門檻＝利率＋風險溢酬</small></div>
+<div class="ctl" data-th="minsky"><label for="mstep">繁榮期門檻每年上升 <output id="o-mstep"></output></label><input type="range" id="mstep" min="0.001" max="0.01" step="0.001" value="0.004"><small>代表債務累積；危機後重設回最低利潤率</small></div>
+<div class="ctl" data-th="cb"><label for="cut">危機後隔年降息 <output id="o-cut"></output></label><input type="range" id="cut" min="0" max="0.06" step="0.005" value="0.03"></div>
+<div class="ctl" data-th="cb"><label for="rescue">救市程度 <output id="o-rescue"></output></label><input type="range" id="rescue" min="0" max="0.9" step="0.1" value="0.5"><small>危機時被消滅的資本減少這個比例（殭屍企業沒被清理）</small></div>
+<p class="gd">門檻模式的規則都是<span class="st a">模型假設</span>。</p>
+</div>
+<div class="grp">
+<p class="sub">模型特性</p>
+<label class="chk"><input type="checkbox" id="keepK">危機時只消滅資本，不讓每人機器價值打折</label>
+<p class="gd">見下方「已知的模型特性」。</p>
+</div>
 </div>
 
 <div class="stack">
 <div class="kpis" id="kpis"></div>
 <div class="panel">
-<div class="phead"><h2>利潤率與失業率</h2><div class="legend"><span><i style="background:var(--brick)"></i>利潤率</span><span><i style="background:var(--ink)"></i>失業率</span><span><i style="background:var(--band);height:12px"></i>危機年</span></div></div>
-<div class="fig" id="ch1"><svg aria-label="利潤率與失業率逐年變化"></svg></div>
+<div class="phead"><h2>利潤率與失業率</h2><div class="legend"><span><i style="background:var(--brick)"></i>利潤率</span><span><i style="background:var(--ink)"></i>失業率</span><span><i class="dash"></i>投資門檻</span><span><i style="background:var(--band);height:12px"></i>危機年</span></div></div>
+<div class="fig" id="ch1"><svg aria-label="利潤率、失業率與投資門檻逐年變化"></svg></div>
 <div class="yr"><button class="btn pri" id="play">播放</button><input type="range" id="year" min="1" max="60" value="60" aria-label="查看年份"><output id="o-year"></output></div>
 </div>
 <div class="panel">
 <div class="phead"><h2>資本有機構成與剝削率</h2><div class="legend"><span><i style="background:var(--brick)"></i>有機構成 c/v（倍）</span><span><i style="background:var(--blue)"></i>剝削率 s/v（倍）</span></div></div>
 <div class="fig sm" id="ch2"><svg aria-label="有機構成與剝削率逐年變化"></svg></div>
+</div>
+<div class="panel">
+<div class="phead"><h2>工資份額、實質工資與失業率</h2><div class="legend"><span><i style="background:var(--blue)"></i>工資份額 w/100（%）</span><span><i style="background:var(--ink)"></i>實質工資指數 w·q/50（第 1 年＝100）</span><span><i class="dash"></i>失業率（%）</span></div></div>
+<div class="fig sm" id="ch2w"><svg aria-label="工資份額、實質工資指數與失業率逐年變化"></svg></div>
+<p class="note">工資份額＝每人工資 ÷ 每人創造的新價值 100。實質工資指數＝價值工資 × 生產力，代表工資買得到的東西。</p>
+</div>
+<div class="panel">
+<div class="phead"><h2>一鍵實驗</h2></div>
+<div class="exps" id="iexp"></div>
+<p class="say" id="ires" aria-live="polite"></p>
+<p class="note">按鈕會把所有參數重設為預設值，再套用實驗設定；結果由程式即時計算。「最後 10 年」指第 51–60 年的平均，「利潤率高點」指前 20 年與最後 20 年的最大值。更多說明見<a href="#guide">實驗指南</a>。</p>
 </div>
 </div>
 </div>
@@ -205,13 +296,57 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <li>新價值＝雇用人數 × 100；剩餘價值＝新價值 − 工資總額；利潤率＝剩餘價值 ÷ 總資本（閒置的也算在內）。</li>
 <li>利潤率高於門檻：資本家把沒花掉的利潤全部再投資。低於門檻：停止投資，那部分商品賣不掉，閒置資本再加上總資本的兩成以上被消滅（倒閉、報廢），機器價值也跟著打折。</li>
 <li>工資朝「勞動力價值」移動，失業率低時被搶高、高時被壓低。勞動力價值＝50 × 生活水準 ÷ 生產力，生產力隨機械化提高（生活必需品變便宜）。</li>
-</ol></details>
-<div class="panel basis"><h2>理論依據</h2><p><b>危機 c 過度積累：</b>勞動人口被雇光後，新價值撞到天花板，多投的資本生不出更多剩餘價值（《資本論》III 第 15 章第 3 節）；工資隨產業後備軍的大小波動（I 第 23 章，英譯本第 25 章）。</p><p><b>危機 d 利潤率趨向下降：</b>機械化抬高有機構成（III 第 13–15 章），「機器本身變便宜」對應第 14 章的反作用因素；這條規律是否成立仍有爭論（Okishio 1961；Heinrich 2013）。工資對失業率的反應參考 Goodwin（1967）的成長循環模型，參數是本模型的簡化假設。<a href="#theory">完整說明與文獻</a></p></div>
+<li>門檻模式：「利率＋風險溢酬」把兩者相加；「債務推升」在沒有危機的年份每年把門檻往上加，危機後重設；「央行救市」在危機後隔年把門檻降低，並依救市程度減少被消滅的資本。</li>
+</ol>
+<p class="note">以上規則與參數都是<span class="st a">模型假設</span>，用來呈現理論的邏輯，不是出自原典的公式。</p></details>
+<div class="panel basis"><h2>已知的模型特性</h2><p>「只有 c」模式下，長期利潤率會上升。原因是每次危機都讓每人機器價值打折（×(1 − 0.3 × 消滅比例)），又沒有新的機械化抵銷，有機構成因此越來越低。這是模型的特性，不要拿來解讀成馬克思的結論。勾選「危機時只消滅資本，不讓每人機器價值打折」可以關掉這個效果比較。</p>
+<p>「固定門檻」模式下，危機的定義本身就是「利潤率跌破門檻」，所以門檻越高、危機越多，有一部分是定義使然。真正值得觀察的是門檻調低的副作用：危機變少，但有機構成累積、利潤率高點下滑。</p></div>
+<div class="panel basis"><h2>理論依據</h2><p><b>危機 c 過度積累：</b>勞動人口被雇光後，新價值撞到天花板，多投的資本生不出更多剩餘價值（《資本論》III 第 15 章第 3 節）；工資隨產業後備軍的大小波動（I 第 23 章，英譯本第 25 章）。</p><p><b>危機 d 利潤率趨向下降：</b>機械化抬高有機構成（III 第 13–15 章），「機器本身變便宜」對應第 14 章的反作用因素；這條規律是否成立仍有爭論（Okishio 1961；Heinrich 2013）。工資對失業率的反應參考 Goodwin（1967）的成長循環模型，參數是本模型的簡化假設。</p>
+<p><b>投資門檻：</b>馬克思說利潤率是資本主義生產的推動力（III 第 15 章第 3 節）；利潤分成利息與企業利潤（III 第 21–23 章），利率沒有「自然」水準（III 第 22 章）；利潤率下降時，資本轉向投機（III 第 15 章）。Keynes《通論》（1936）第 11 章比較資本邊際效率與利率，第 12 章談預期與「動物本能」；Kalecki〈遞增風險原則〉（1937）說明借得越多、要求的報酬越高；Minsky（1986）認為債務推高投資必須達到的報酬。Stockhammer（2004）認為金融化與股東革命降低了企業追求的成長率，並在美、英、法找到金融化對積累有負面影響的證據；Caballero、Hoshi 與 Kashyap（2008）發現日本銀行持續放款給無力償債的企業，殭屍企業集中的產業就業創造較低迷、生產力較低。<a href="#theory">完整說明與文獻</a></p></div>
 </div>
 </section>
 
 <section id="v-sectors" class="hidden">
-<div class="grid">
+<details class="panel intro" open><summary>先看懂這兩個產業</summary>
+<div class="introgrid">
+<div>
+<h3>生活例子對照</h3>
+<ul>
+<li><b>機器業（第 I 部類）</b>＝生產「生產資料」的工廠：鐵礦場、鋼鐵廠、工具機廠、電廠、麵粉廠、紡織廠。</li>
+<li><b>民生業（第 II 部類）</b>＝生產一般人日常用品的工廠：麵包工廠、成衣廠。</li>
+<li>比喻：一條麵包生產線（烤箱＋輸送帶）＝ 1 億元。</li>
+</ul>
+<h3>機器不是可以重複使用嗎？</h3>
+<p>40c ＝ 一年內用掉的原料、燃料、電力（流動不變資本）＋ 機器廠房的折舊（固定資本）。</p>
+<p>一台 100 億、可用 10 年的機器，每年轉移 10 億價值。單一工廠 10 年才換一次機器，但整個產業的機器年齡各不相同，加總起來每年的更新量大約等於折舊。</p>
+<p>正因為更新可以延後，景氣變差時最先萎縮的是設備訂單；「民生業少買機器」就是讓舊機器多撐一年。</p>
+<p class="src">出處：《資本論》II 第 8 章（固定資本與流動資本）、第 20 章第 11 節（固定資本的補償）、第 9 章（危機是新一輪大規模投資的起點）。</p>
+</div>
+<div>
+<h3>「60 億包含什麼」：一張表，兩種讀法</h3>
+<p><b>讀法一，價值從哪裡來（生產面）</b></p>
+<div class="scroll"><table class="txt">
+<thead><tr><th>組成</th><th>金額</th><th>具體是什麼</th><th>名稱</th></tr></thead>
+<tbody>
+<tr><td>鋼材、零件、電力，加上廠房機器這一年的折舊</td><td>40 億</td><td>生產中被用掉的舊價值</td><td>不變資本 c</td></tr>
+<tr><td>付給工人的工資</td><td>10 億</td><td>買工人勞動力的錢</td><td>可變資本 v</td></tr>
+<tr><td>老闆賺到的部分</td><td>10 億</td><td>工人創造、沒付給工人的價值</td><td>剩餘價值 s</td></tr>
+</tbody></table></div>
+<p class="note">工人一年創造 20 億新價值（v＋s），c 只是把舊價值轉移進產品。</p>
+<p><b>讀法二，賣掉之後錢流去哪裡（購買面）</b></p>
+<div class="scroll"><table class="txt">
+<thead><tr><th></th><th>要買機器原料</th><th>要買民生品</th></tr></thead>
+<tbody>
+<tr><td>機器業</td><td>40（c，向自己買）</td><td>20（v：工人 10；s：老闆 10）</td></tr>
+<tr><td>民生業</td><td>20（c，向機器業買）</td><td>10（v：工人 5；s：老闆 5）</td></tr>
+<tr><td><b>合計</b></td><td><b>60</b></td><td><b>30</b></td></tr>
+</tbody></table></div>
+<p class="say">公式描述的是生產，但每一項都同時代表一筆未來一定要發生的購買。機器不能吃，所以機器業的 v＋s 必須換成民生品；民生業的 c 必須換成機器。兩邊相等，就是 I(v+s)＝IIc。</p>
+</div>
+</div>
+</details>
+
+<div class="grid" style="margin-top:var(--gap)">
 <div class="panel ctlp">
 <h2>衝擊</h2>
 <div class="ctl"><label for="m2">第 1 年民生業只買多少機器 <output id="o-m2"></output></label><input type="range" id="m2" min="10" max="20" step="1" value="15"><small>正常是 20 億</small></div>
@@ -221,13 +356,65 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <option value="cut">立刻減產：按今年需求扣掉庫存</option>
 <option value="gamble">賭一把：第 2 年照樣生產 60</option>
 </select></div>
+<div class="grp">
+<p class="sub">固定資本與更新</p>
+<p class="gd">把不變資本拆成原料（隨產量）與設備更新（可以延後）。</p>
+<div class="ctl"><label for="fix">固定資本占不變資本的比例 <output id="o-fix"></output></label><input type="range" id="fix" min="0" max="0.6" step="0.05" value="0.25"><small>預設 25%：機器業的 40c 中，30 億是原料、10 億是折舊</small></div>
+<div class="ctl"><label for="delay">悲觀時延後更新的程度 <output id="o-delay"></output></label><input type="range" id="delay" min="0" max="1" step="0.1" value="0"><small>「悲觀」指民生業少買機器的年份；原料照常跟產量走</small></div>
+<label class="chk"><input type="checkbox" id="bunch">更新集中：恢復後一次補回延後的更新</label>
+</div>
+<div class="grp">
+<p class="sub">利潤怎麼算</p>
+<div class="ctl"><label for="wd">庫存跌價率（每年） <output id="o-wd"></output></label><input type="range" id="wd" min="0" max="0.5" step="0.05" value="0"><small>年底庫存的帳面價值打折，損失計入當年利潤</small></div>
+</div>
 <p class="note">起點：機器業 40c＋10v＋10s＝60 億；民生業 20c＋5v＋5s＝30 億。老闆的消費依去年的利潤決定（但有基本開銷）；產量每年只調整六成，並分兩年消化庫存。</p>
 </div>
 <div class="stack">
 <div class="panel"><div class="phead"><h2>第 I 部類（機器業）逐年產量</h2></div><div class="bars" id="sbars"></div><p class="say" id="ssay"></p></div>
-<div class="panel"><div class="phead"><h2>兩大部類逐年帳（億）</h2></div><div class="scroll"><table id="stab"></table></div>
-<p class="note">模型沒有政府、信用、降價，所以只要民生業一直少買，下滑就不會自己停下。現實中這些因素會減緩或放大它。</p></div>
-<div class="panel basis"><h2>理論依據</h2><p><b>危機 a 比例失調：</b>以《資本論》II 第 20–21 章的再生產圖式為起點，機器業對應第 I 部類、民生業對應第 II 部類，交換條件是 I(v+s) = IIc。以比例失調解釋危機的代表是杜岡—巴拉諾夫斯基（1894）與希法亭《金融資本》（1910）第 16–20 章。產量調整與消化庫存的規則是本模型的簡化假設，不是出自原典。<a href="#theory">完整說明與文獻</a></p></div>
+<div class="panel">
+<div class="phead"><h2>一鍵實驗</h2></div>
+<div class="exps" id="sexp"></div>
+<p class="say" id="sres" aria-live="polite"></p>
+</div>
+<div class="panel">
+<div class="phead"><h2>兩大部類逐年帳（億）</h2><div class="btns tog" role="group" aria-label="表格欄位"><button class="btn" id="tb-brief" aria-pressed="false">簡要</button><button class="btn" id="tb-full" aria-pressed="true">完整</button></div></div>
+<p class="note" style="margin-top:0">機器業賣出＝賣給自己＋賣給民生業。民生品需求＝兩業工人的工資＋兩業老闆的消費（按去年利潤，有基本開銷）。利潤採「存貨按成本計價」。滑鼠停在欄位標題上可看定義；點任一列看該年解說。</p>
+<div class="scroll"><table id="stab"></table></div>
+<div class="yr"><label for="syr" style="white-space:nowrap;font-size:14px">看第幾年</label><input type="range" id="syr" min="1" max="8" value="1"><output id="o-syr"></output></div>
+<p class="say" id="snote" aria-live="polite"></p>
+<details class="more"><summary>兩種利潤算法差在哪裡</summary>
+<p><b>舊算法：</b>利潤＝賣出 − 當年生產成本。賣不掉時，當年的成本全部算成損失；隔年賣掉舊庫存時，收入又被灌進利潤，成本卻已經在去年認列。結果是利潤忽高忽低，賣舊貨的那年被高估。</p>
+<p><b>存貨按成本計價（本模型採用）：</b>利潤＝賣出＋期末存貨成本 − 期初存貨成本 − 當年生產成本。賣不掉的商品先以成本記在帳上，賣掉時才認列成本，所以利潤只反映真正賣出的部分（每賣出 1 億約賺 1/6 億）。</p>
+<p><b>為什麼要提列存貨跌價損失：</b>放在倉庫裡的商品會過時、損壞、跟不上降價，帳上的成本不再收得回來。會計準則要求存貨以「成本與淨變現價值孰低」衡量，差額當期認列為損失。滑桿「庫存跌價率」就是這個損失；它會壓低老闆的利潤，進而壓低下一年的消費。</p>
+<p class="note">老闆下一年的消費，依的是這裡修正後的利潤（含跌價損失）。<span class="st a">模型假設</span></p>
+</details>
+</div>
+<div class="panel">
+<div class="phead"><h2>這些數字從哪裡來</h2></div>
+<div class="scroll"><table class="txt">
+<thead><tr><th>設定</th><th>來源</th></tr></thead>
+<tbody>
+<tr><td>40c＋10v＋10s、20c＋5v＋5s</td><td><span class="st o">原典</span>馬克思原文 4,000c＋1,000v＋1,000s；2,000c＋500v＋500s，除以 100，《資本論》II 第 20 章</td></tr>
+<tr><td>機器業產品 ⅔ 賣給自己、⅓ 賣給民生業</td><td><span class="st o">原典</span>II 第 20 章第 6 節</td></tr>
+<tr><td>每單位商品 66⅔% c＋16⅔% v＋16⅔% s</td><td><span class="st o">原典</span>II 第 20 章第 11 節</td></tr>
+<tr><td>工資＝產量的 ⅙</td><td>由上面的比例推出</td></tr>
+<tr><td>剝削率 100%、有機構成 4</td><td><span class="st o">原典</span>馬克思為方便計算採用的示例，不是統計數字</td></tr>
+<tr><td>老闆按去年的利潤消費、有基本開銷</td><td><span class="st a">模型假設</span></td></tr>
+<tr><td>產量每年調整六成、庫存分兩年消化</td><td><span class="st a">模型假設</span></td></tr>
+<tr><td>存貨按成本計價、庫存跌價率</td><td><span class="st a">模型假設</span>（會計慣例）</td></tr>
+<tr><td>固定資本比例、延後更新程度、更新集中</td><td><span class="st a">模型假設</span></td></tr>
+<tr><td>老闆消費 60% 買必需品、40% 買奢侈品（解說中的 IIa／IIb）</td><td><span class="st a">模型假設</span>（分類依 II 第 20 章第 4 節）</td></tr>
+</tbody></table></div>
+<p class="note">馬克思自己承認，簡單再生產（完全不積累）在資本主義下是一種抽象（<a href="https://www.marxists.org/archive/marx/works/1885-c2/ch20_01.htm">II 第 20 章第 1 節</a>）；第 21 章的擴大再生產用了另一組數字（<a href="https://www.marxists.org/archive/marx/works/1885-c2/ch21_02.htm">圖式 a</a>）。原文：<a href="https://www.marxists.org/archive/marx/works/1885-c2/ch20_02.htm">第 6 節</a>、<a href="https://www.marxists.org/archive/marx/works/1885-c2/ch20_03.htm">第 11 節</a>。</p>
+</div>
+<div class="panel basis">
+<h2>現實對照</h2>
+<p><b>企業之間互相採購的比例。</b>美國經濟分析局的資料顯示，整體經濟中，中間投入占總產出的比例平均約 43%，製造業平均約 65%；馬克思的 ⅔ 接近製造業。2007–09 年大衰退期間，這個比例從 46% 降到 41%，代表企業之間互相採購減少，正是「機器業自己少買自己的產品」的現實版本（<a href="https://fredblog.stlouisfed.org/?p=4847">FRED Blog〈Intermediate input dynamics〉</a>）。</p>
+<p><b>勞動份額。</b>OECD 24 個國家的整體勞動份額，從 1995 年約 71.5% 降到 2013 年約 68%（<a href="https://www.oecd.org/en/publications/oecd-employment-outlook-2018_empl_outlook-2018-en/full-report/component-6.html">OECD Employment Outlook 2018 第 2 章</a>）。</p>
+<p><b>概念落差。</b>中間投入包含企業購買的服務、不含折舊，c 則含折舊；勞動報酬包含經理人與非生產部門的薪資，所以不能直接換算成 s/v；勞動份額的衡量方式本身也有爭論：Schreyer 與 Cho 的 OECD 研究發現，以生產面衡量有小幅下降，以所得面（扣除折舊）衡量幾乎沒有下降（<a href="https://www.oecd.org/en/publications/has-the-labour-share-declined_2dcfc715-en.html">Has the labour share declined? It depends</a>）。</p>
+<p><b>歷史脈絡。</b>魁奈《經濟表》（1758）是再生產圖式的前身；列昂季夫的投入產出分析發展了這個想法；Feldman（蘇聯，1928）與 Mahalanobis（印度第二個五年計畫）把兩部類模型用在計畫經濟。想代入真實數字，可以用台灣主計總處編製的產業關聯表（投入產出表）。</p>
+</div>
+<div class="panel basis"><h2>理論依據</h2><p><b>危機 a 比例失調：</b>以《資本論》II 第 20–21 章的再生產圖式為起點，機器業對應第 I 部類、民生業對應第 II 部類，交換條件是 I(v+s) = IIc。以比例失調解釋危機的代表是杜岡—巴拉諾夫斯基（1894）與希法亭《金融資本》（1910）第 16–20 章。</p><p><b>固定資本的補償：</b>馬克思在 II 第 20 章第 11 節指出，有些廠商在累積折舊基金（只賣不買），有些在一次購買新機器（只買不賣）；兩者不相等時，連簡單再生產也會失衡。「延後更新」與「更新集中」就是用來呈現這一點。產量調整與消化庫存的規則是本模型的簡化假設，不是出自原典。<a href="#theory">完整說明與文獻</a></p></div>
 </div>
 </div>
 </section>
@@ -242,16 +429,46 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <select id="imode">
 <option value="acc">看消費市場大小（消費不足論）</option>
 <option value="tugan">把剩下的利潤全部投資（杜岡的反駁）</option>
-</select></div>
+</select><small>「看消費市場」的投資＝（利潤 − 老闆消費）× min(1, (工資/50)^1.5)。<span class="st a">模型假設</span></small></div>
 </div>
 <div class="stack">
 <div class="panel"><div class="phead"><h2>100 億商品由誰買走</h2></div><div class="bars" id="dbars"></div><p class="say" id="dsay"></p></div>
 <div class="panel">
-<div class="phead"><h2>工資總額與賣不掉的商品</h2><div class="legend"><span><i style="background:var(--brick)"></i>賣不掉的商品（億）</span><span>橫軸：工資總額（億）</span></div></div>
-<div class="fig sm" id="ch3"><svg aria-label="工資總額與賣不掉的商品"></svg></div>
+<div class="phead"><h2>工資總額、賣不掉的商品與實現利潤</h2><div class="legend"><span><i style="background:var(--brick)"></i>賣不掉的商品（億）</span><span><i style="background:var(--blue)"></i>老闆實際賺到（億）</span><span>橫軸：工資總額（億）</span></div></div>
+<div class="fig sm" id="ch3"><svg aria-label="工資總額與賣不掉的商品、實現利潤"></svg></div>
 </div>
+<div class="panel">
+<div class="phead"><h2>一鍵實驗</h2></div>
+<div class="exps" id="dexp"></div>
+<p class="say" id="dres" aria-live="polite"></p>
+</div>
+<div class="panel basis"><h2>工資的窄門</h2><p>帳面上的利潤是 100 − 工資，但老闆真正賺到手的，是賣掉的部分：老闆自己的消費加上投資。Kalecki 學派常用一句話概括：「工人花掉他們拿到的，資本家拿到他們花掉的。」</p><p>壓低工資，帳面利潤變大，但消費市場縮小、投資跟著縮手，實際賺到的反而變少（消費不足，危機 b）；工資太高，則直接擠壓利潤（過度積累，危機 c）。b 和 c 互相拉扯，資本主義必須把工資維持在不能太低、也不能太高的範圍，而沒有任何機制保證它剛好落在那裡。</p></div>
 <div class="panel basis"><h2>理論依據</h2><p><b>危機 b 消費不足：</b>馬克思在《資本論》III 第 30 章把群眾的貧窮與消費受限稱為一切現實危機的最終原因；盧森堡（1913）、Baran &amp; Sweezy（1966）延伸了這個說法。切換成「把剩下的利潤全部投資」就是杜岡與列寧的反駁；馬克思自己也在 II 第 20 章第 4 節批評消費不足論是同義反覆。「投資隨消費市場變化」的公式是本模型的簡化假設。<a href="#theory">完整說明與文獻</a></p></div>
 </div>
+</div>
+</section>
+
+<section id="v-guide" class="hidden">
+<div class="prose wide">
+<p class="lede">每個實驗都附「怎麼調、會看到什麼、呼應什麼理論、限制」。「會看到什麼」的數字是此刻由模型算出來的；按「套用」會跳到對應分頁並設定參數。</p>
+<h2>三個整體啟發</h2>
+<div class="ins">
+<div class="panel"><h3>危機是內生的</h3><p>c＋d 模型沒有任何外部衝擊，危機仍反覆出現：原因在積累本身。</p></div>
+<div class="panel"><h3>個體理性，集體不理性</h3><p>每個老闆少買機器、壓低工資、停止投資都說得通，加總起來卻讓大家一起賣不掉（合成謬誤）。</p></div>
+<div class="panel"><h3>每個解法都有代價</h3><p>少積累換來停滯，壓工資換來需求不足，延後危機讓問題累積。</p></div>
+</div>
+<h2 id="g-sectors">a 比例失調</h2>
+<div class="gcards" id="g-s"></div>
+<h2 id="g-island">c＋d 積累循環</h2>
+<div class="gcards" id="g-i"></div>
+<h2 id="g-demand">b 消費不足</h2>
+<div class="gcards" id="g-d"></div>
+<h2 id="g-limits">限制</h2>
+<ul>
+<li>方向比數字可信；週期長度與失業率取決於參數。</li>
+<li>極端情境的「崩潰」不能當成預言：模型沒有國家、信用、新產業、國際貿易。</li>
+<li>模型只展示「接受這些假設會發生什麼」，不證明馬克思是對的；Goodwin 模型與許多凱因斯派模型也能產生類似的循環。</li>
+</ul>
 </div>
 </section>
 
@@ -259,7 +476,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <div class="doc">
 <div class="toc" role="navigation" aria-label="本頁章節">
 <p class="sub">本頁章節</p>
-<button data-go="t-overview">總覽</button><button data-go="t-basics">基本概念</button><button data-go="t-a">a 比例失調</button><button data-go="t-b">b 消費不足</button><button data-go="t-c">c 過度積累</button><button data-go="t-d">d 利潤率趨向下降</button><button data-go="t-links">與其他體系的互動</button><button data-go="t-resp">資本主義如何應對</button><button data-go="t-critique">批評與爭論</button><button data-go="t-refs">文獻</button>
+<button data-go="t-overview">總覽</button><button data-go="t-basics">基本概念</button><button data-go="t-capital">資本的分類</button><button data-go="t-a">a 比例失調</button><button data-go="t-b">b 消費不足</button><button data-go="t-c">c 過度積累</button><button data-go="t-d">d 利潤率趨向下降</button><button data-go="t-links">與其他體系的互動</button><button data-go="t-resp">資本主義如何應對</button><button data-go="t-critique">批評與爭論</button><button data-go="t-reading">延伸閱讀</button><button data-go="t-refs">文獻</button>
 </div>
 <div class="prose">
 <p class="lede">四種理論都把危機看成資本循環 M–C…P…C′–M′ 的斷裂，差別在斷在哪裡：a、b 斷在「東西賣不賣得掉」（價值的實現），c、d 斷在「賣掉之後賺得夠不夠」（價值的增殖）。</p>
@@ -284,6 +501,36 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <li><b>有機構成</b> c/v = 3 倍，越大代表越依賴機器、用人越少</li>
 </ul>
 <p><b>價值與價格。</b> 價值（社會必要勞動時間）決定中心點，供需決定市場價格在它上下的偏離；供需平衡時兩股力量抵銷，反而解釋不了價格水準（《資本論》III 第 10 章）。勞動力的價值也包含「歷史和道德的要素」（I 第 4 章第 3 節，英譯本第 6 章）。本模擬器的原則是：<b>新價值總量由勞動決定，供需只影響這塊餅怎麼切。</b></p>
+
+
+<h2 id="t-capital">資本的分類</h2>
+<p>資本有兩種切法，回答的是不同的問題：c／v 的區分問「會不會創造新價值」（《資本論》I 第 6 章，英譯第 8 章）；固定／流動的區分問「價值多久收回一次」（II 第 8 章）。</p>
+<div class="cgrid" role="table" aria-label="不變資本、可變資本與固定資本、流動資本的交叉">
+<div class="cell h" role="columnheader"></div>
+<div class="cell h" role="columnheader">不變資本 c<br><small>只轉移舊價值</small></div>
+<div class="cell h" role="columnheader">可變資本 v<br><small>創造新價值</small></div>
+<div class="cell h" role="rowheader">固定資本<br><small>用很多年</small></div>
+<div class="cell" role="cell"><b>廠房、機器、工具</b><br>勞動資料；每年轉移一部分價值（折舊）</div>
+<div class="cell na" role="cell"><b>不存在</b><br>工資不會跨年使用</div>
+<div class="cell h" role="rowheader">流動資本<br><small>一次用完</small></div>
+<div class="cell" role="cell"><b>原料、燃料、電力</b><br>勞動對象、輔助材料；一次轉移全部價值</div>
+<div class="cell" role="cell"><b>工資</b><br>購買勞動力；每個生產週期重新支付</div>
+</div>
+<p>馬克思在 II 第 10–11 章批評斯密與李嘉圖只用固定／流動來分，把工資和原料歸成同一類「流動資本」，因而掩蓋了剩餘價值的來源：工資換來的勞動力會創造新價值，原料不會。</p>
+<h3>細分</h3>
+<div class="scroll"><table class="txt">
+<thead><tr><th>項目</th><th>內容</th><th>出處</th></tr></thead>
+<tbody>
+<tr><td>不變資本的組成</td><td>勞動資料（機器、廠房、工具）；勞動對象中的原料（成為產品的一部分）與輔助材料（煤、電，用掉但不出現在產品中）</td><td>I 第 5 章（英譯第 7 章）</td></tr>
+<tr><td>勞動力價值的構成</td><td>維持工人及其家庭生活所需，含「歷史和道德的要素」</td><td>I 第 4 章第 3 節（英譯第 6 章）</td></tr>
+<tr><td>複雜勞動與簡單勞動</td><td>複雜勞動等於倍加的簡單勞動</td><td>I 第 1 章</td></tr>
+<tr><td>計時工資與計件工資</td><td>工資是勞動力價值的轉化形式</td><td>I 第 17–20 章（英譯第 19–22 章）</td></tr>
+<tr><td>生產性與非生產性勞動</td><td>是否為資本生產剩餘價值</td><td>《剩餘價值理論》第一冊第 4 章；III 第 17 章</td></tr>
+<tr><td>資本的三種形態</td><td>貨幣資本、生產資本、商品資本。模擬器裡的「庫存」，就是卡在商品資本階段的資本</td><td>II 第 1–4 章</td></tr>
+<tr><td>資本的職能分化</td><td>產業資本（III 第 1–3 篇）、商業資本（第 4 篇）、生息資本（第 5 篇）、虛擬資本（第 25、29 章）、土地所有權與地租（第 6 篇）</td><td>《資本論》第三卷</td></tr>
+<tr><td>構成的三層</td><td>技術構成（每個工人配多少機器原料的實物量）、價值構成（c/v）、有機構成（由技術構成決定、反映其變化的價值構成）。「機器本身變便宜」滑桿讓技術構成上升得比價值構成快</td><td>I 第 23 章第 1 節（英譯第 25 章）</td></tr>
+<tr><td>社會部類細分</td><td>第 I 部類（生產資料）；第 IIa 部類（必需品，工人與資本家都買）；第 IIb 部類（奢侈品，只有資本家買）。利潤縮水時，奢侈品產業先受衝擊</td><td>II 第 20 章第 4 節</td></tr>
+</tbody></table></div>
 
 <h2 id="t-a">a 比例失調（disproportionality）</h2>
 <p>沒有人事先協調各產業該生產多少，比例只能靠價格波動、庫存和倒閉「事後」矯正。馬克思把社會生產分成第 I 部類（生產資料）與第 II 部類（消費資料），以 I：4000c＋1000v＋1000s、II：2000c＋500v＋500s 說明簡單再生產；兩邊互相買下的部分必須相等，即 <b>I(v+s) = IIc</b>（《資本論》II 第 20 章）。擴大再生產時條件變成 I(v+s) &gt; IIc（第 21 章）。</p>
@@ -373,11 +620,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 </tbody></table></div>
 
 <h2 id="t-resp">資本主義如何應對</h2>
-<p>資本主義通常不消除危機，而是延後、轉移或改變它的形式。《共產黨宣言》（1848）第一章已列出三條：消滅大量生產力、奪取新市場、更徹底地剝削舊市場，並指出這只是為更全面的危機鋪路。危機本身也是一種應對：資本貶值、重建失業人口、資本集中，讓利潤率回升（《資本論》III 第 15 章；I 第 23 章；II 第 9 章）。</p>
+<p>資本主義通常不消除危機，而是延後、轉移或改變它的形式。《共產黨宣言》（1848）第一章已列出三條：消滅大量生產力、奪取新市場、更徹底地剝削舊市場，並指出這只是為更全面的危機鋪路。危機本身也是一種應對：資本貶值、重建失業人口、資本集中，讓利潤率回升（《資本論》III 第 15 章；I 第 23 章，英譯第 25 章；II 第 9 章）。</p>
 <div class="scroll"><table class="txt">
 <thead><tr><th>策略</th><th>主要應對</th><th>帶來的新問題</th><th>文獻</th></tr></thead>
 <tbody>
-<tr><td>機械化、提高生產力</td><td>c</td><td>有機構成上升，接到 d</td><td>《資本論》I 第 10、13 章</td></tr>
+<tr><td>機械化、提高生產力</td><td>c</td><td>有機構成上升，接到 d</td><td>《資本論》I 第 10、13 章（英譯第 12、15 章）</td></tr>
 <tr><td>加強剝削、壓工資</td><td>d</td><td>消費市場縮小，加深 b</td><td>《資本論》III 第 14 章</td></tr>
 <tr><td>空間修補：海外設廠、開發新市場</td><td>c、b</td><td>過剩在別處重演</td><td>Harvey 1982、2003</td></tr>
 <tr><td>時間修補：信用、國債、長期基礎建設</td><td>b、c</td><td>債務累積</td><td>Harvey 1982；Streeck 2013</td></tr>
@@ -401,16 +648,67 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 </tbody></table></div>
 <p>另外，《資本論》第二、三卷是恩格斯在馬克思死後依手稿編成的。MEGA² 出版原稿後，「馬克思是否放棄了利潤率規律」成為新的爭點。</p>
 
+
+<h2 id="t-reading">延伸閱讀（依主題）</h2>
+<p class="src">標示連結的條目已對照線上來源；其餘依通行版本列出，正式引用前請再核對所用版本。</p>
+<h3>機器發展</h3>
+<ul>
+<li>《資本論》I 第 13 章（英譯第 15 章），尤其第 5 節：機器作為對付工人反抗的武器</li>
+<li>《資本論》III 第 14 章</li>
+<li>Okishio（1961），<a href="https://econbiz.de/Record/technical-changes-and-the-rate-of-profit-okishio-nobuo/10002589627">書目</a></li>
+<li>Braverman，《Labor and Monopoly Capital》（1974）</li>
+<li>Keynes，〈Economic Possibilities for our Grandchildren〉（1930）</li>
+<li>Acemoglu &amp; Restrepo，〈Automation and New Tasks〉，Journal of Economic Perspectives（2019）</li>
+</ul>
+<h3>工人議價</h3>
+<ul>
+<li>《資本論》I 第 8 章「工作日」（英譯第 10 章）</li>
+<li>馬克思，〈工資、價格和利潤〉（1865）</li>
+<li>Kalecki，〈Political Aspects of Full Employment〉（1943）</li>
+<li>Goodwin，〈A Growth Cycle〉（1967）</li>
+<li>Glyn &amp; Sutcliffe（1972）</li>
+<li>Shapiro &amp; Stiglitz，〈Equilibrium Unemployment as a Worker Discipline Device〉，American Economic Review（1984）</li>
+</ul>
+<h3>勞動力</h3>
+<ul>
+<li>《資本論》I 第 23 章第 3–4 節（英譯第 25 章）：相對過剩人口的流動、潛在、停滯三種形式</li>
+<li>Lewis，〈Economic Development with Unlimited Supplies of Labour〉，Manchester School（1954）</li>
+<li>Habakkuk，《American and British Technology in the Nineteenth Century》（1962）</li>
+<li>Allen，《The British Industrial Revolution in Global Perspective》（2009）</li>
+<li>Silver，《Forces of Labor》（2003）</li>
+</ul>
+<h3>投資門檻與金融化</h3>
+<ul>
+<li>《資本論》III 第 15 章、第 21–23 章</li>
+<li>Keynes，《就業、利息和貨幣通論》（1936）第 11–12 章</li>
+<li>Kalecki，〈The Principle of Increasing Risk〉（1937）</li>
+<li>Minsky，《Stabilizing an Unstable Economy》（1986）</li>
+<li>Stockhammer，〈Financialisation and the Slowdown of Accumulation〉，<a href="https://econpapers.repec.org/RePEc:oup:cambje:v:28:y:2004:i:5:p:719-741">Cambridge Journal of Economics 28(5)（2004）：719–741</a></li>
+<li>Lazonick &amp; O’Sullivan，〈Maximizing Shareholder Value〉，Economy and Society（2000）</li>
+<li>Caballero, Hoshi &amp; Kashyap，〈Zombie Lending and Depressed Restructuring in Japan〉，<a href="https://econpapers.repec.org/RePEc:aea:aecrev:v:98:y:2008:i:5:p:1943-77">American Economic Review 98(5)（2008）：1943–77</a></li>
+</ul>
+<h3>再生產圖式與投入產出</h3>
+<ul>
+<li>《資本論》II 第 20 章<a href="https://www.marxists.org/archive/marx/works/1885-c2/ch20_01.htm">第 1 節</a>、<a href="https://www.marxists.org/archive/marx/works/1885-c2/ch20_02.htm">第 6 節</a>、<a href="https://www.marxists.org/archive/marx/works/1885-c2/ch20_03.htm">第 11 節</a>；第 21 章<a href="https://www.marxists.org/archive/marx/works/1885-c2/ch21_02.htm">圖式 a</a></li>
+<li>魁奈，《經濟表》（1758）；列昂季夫的投入產出分析；Feldman（1928）；Mahalanobis（印度第二個五年計畫）</li>
+<li>Beckenbach（2020），<a href="https://kobra.bibliothek.uni-kassel.de/handle/123456789/11783">Kassel 大學典藏</a></li>
+</ul>
+<h3>資本主義的應對</h3>
+<ul>
+<li>《共產黨宣言》第一章；Harvey（1982、2003、2005）；Jessop（<a href="https://www.lancaster.ac.uk/fass/resources/sociology-online-papers/papers/jessop-spatio-temporal-fixes.pdf">2006</a>）；Streeck（2013）；Krippner（2011）；Arrighi（1994）；Duménil &amp; Lévy（2004、2011）；Glyn（2006）；Tooze（2018）；Schumpeter（1942）；Friedman &amp; Schwartz（1963）；Bernanke, Geithner &amp; Paulson（2019）</li>
+</ul>
+
 <h2 id="t-refs">文獻</h2>
 <p class="src"><b>章號說明：</b>《資本論》第一卷的章號，中譯本與德文版一致，英譯本（Moore &amp; Aveling 譯本、Penguin 版）不同：德文第 8 章＝英譯第 10 章，第 10 章＝第 12 章，第 13 章＝第 15 章，第 23 章＝第 25 章。本頁第一卷以中譯本為準並加註英譯本；第二、三卷各版章號相同。附連結的條目已對照線上來源；其餘書目資料依通行版本列出，正式引用前請再核對所用版本。</p>
 <h3>馬克思、恩格斯</h3>
 <ul>
 <li>《共產黨宣言》（1848）第一章</li>
 <li>《政治經濟學批判大綱》（1857–58）第七筆記本</li>
-<li>《資本論》第一卷（1867）：第 3、4、6–8、10、13、23 章</li>
-<li>《資本論》第二卷（1885，恩格斯編）：第 9、18–21 章</li>
-<li>《資本論》第三卷（1894，恩格斯編）：第 10、13–15、25、27 章、<a href="https://www.marxists.org/archive/marx/works/1894-c3/ch30.htm">第 30 章</a></li>
-<li>《剩餘價值理論》第二冊第 17 章</li>
+<li>《資本論》第一卷（1867）：第 1、3–8、10、13、17–20、22、23 章（英譯本對應第 1、3–10、12、15、19–22、24、25 章）</li>
+<li>《資本論》第二卷（1885，恩格斯編）：第 1–4、8–11、18–21 章；第 20 章<a href="https://www.marxists.org/archive/marx/works/1885-c2/ch20_01.htm">第 1 節</a>、<a href="https://www.marxists.org/archive/marx/works/1885-c2/ch20_02.htm">第 6 節</a>、<a href="https://www.marxists.org/archive/marx/works/1885-c2/ch20_03.htm">第 11 節</a>；第 21 章<a href="https://www.marxists.org/archive/marx/works/1885-c2/ch21_02.htm">圖式 a</a></li>
+<li>《資本論》第三卷（1894，恩格斯編）：第 10、13–15、17、21–23、25、27、29 章，第 1–6 篇，<a href="https://www.marxists.org/archive/marx/works/1894-c3/ch30.htm">第 30 章</a></li>
+<li>《剩餘價值理論》第一冊第 4 章；第二冊第 17 章</li>
+<li>〈工資、價格和利潤〉（1865）</li>
 <li>恩格斯，《反杜林論》（1878）第三編第 3 章</li>
 </ul>
 <h3>經典馬克思主義</h3>
@@ -424,12 +722,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <li>Winternitz，〈<a href="https://www.marxists.org/subject/economy/authors/winternitz/1949/marxisttheoryofcrisis.htm">The Marxist Theory of Crisis</a>〉（1949）</li>
 <li>Baran &amp; Sweezy，《壟斷資本》（Monthly Review Press, 1966）</li>
 <li>Mandel，《晚期資本主義》（德文 1972；英譯 1975）</li>
+<li>Feldman（1928），蘇聯計畫中的兩部類成長模型；Mahalanobis，印度第二個五年計畫的部門模型</li>
 </ul>
 <h3>當代研究與論戰</h3>
 <ul>
 <li>Okishio，〈Technical Changes and the Rate of Profit〉，<a href="https://econbiz.de/Record/technical-changes-and-the-rate-of-profit-okishio-nobuo/10002589627">Kobe University Economic Review 7（1961）：85–99</a></li>
 <li>Goodwin，〈A Growth Cycle〉，收於 Feinstein 編《Socialism, Capitalism and Economic Growth》（Cambridge UP, 1967）</li>
 <li>Glyn &amp; Sutcliffe，《British Capitalism, Workers and the Profits Squeeze》（Penguin, 1972）</li>
+<li>Braverman，《Labor and Monopoly Capital》（1974）</li>
 <li>Aglietta，《資本主義調節理論》（法文 1976；英譯 1979）</li>
 <li>Steedman，《Marx after Sraffa》（NLB, 1977）</li>
 <li>Shaikh，〈An Introduction to the History of Crisis Theories〉，收於 URPE 編《U.S. Capitalism in Crisis》（1978）</li>
@@ -437,12 +737,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <li>Harvey，《The Limits to Capital》（1982）；《The New Imperialism》（2003）；《A Brief History of Neoliberalism》（2005）</li>
 <li>Clarke，《Marx’s Theory of Crisis》（Macmillan, 1994）</li>
 <li>Arrighi，《The Long Twentieth Century》（Verso, 1994）</li>
+<li>Lazonick &amp; O’Sullivan，〈Maximizing Shareholder Value〉，Economy and Society（2000）</li>
+<li>Silver，《Forces of Labor》（2003）</li>
+<li>Stockhammer，〈Financialisation and the Slowdown of Accumulation〉，<a href="https://econpapers.repec.org/RePEc:oup:cambje:v:28:y:2004:i:5:p:719-741">Cambridge Journal of Economics 28(5)（2004）：719–741</a></li>
 <li>Nakatani &amp; Hagiwara，〈<a href="https://da.lib.kobe-u.ac.jp/da/kernel/81000911">Product Innovation and the Rate of Profit</a>〉，Kobe University Economic Review 43（1997）</li>
 <li>Brenner，〈The Economics of Global Turbulence〉，New Left Review 229（1998）；增訂版 Verso 2006</li>
 <li>Duménil &amp; Lévy，《Capital Resurgent》（Harvard UP, 2004）；《The Crisis of Neoliberalism》（Harvard UP, 2011）</li>
 <li>Jessop，〈<a href="https://www.lancaster.ac.uk/fass/resources/sociology-online-papers/papers/jessop-spatio-temporal-fixes.pdf">Spatial Fixes, Temporal Fixes, and Spatio-Temporal Fixes</a>〉，收於 Castree &amp; Gregory 編《David Harvey: A Critical Reader》（2006）</li>
 <li>Glyn，《Capitalism Unleashed》（Oxford UP, 2006）</li>
 <li>Kliman，《Reclaiming Marx’s “Capital”》（Lexington, 2007）</li>
+<li>Caballero, Hoshi &amp; Kashyap，〈Zombie Lending and Depressed Restructuring in Japan〉，<a href="https://econpapers.repec.org/RePEc:aea:aecrev:v:98:y:2008:i:5:p:1943-77">American Economic Review 98(5)（2008）：1943–77</a></li>
+<li>Allen，《The British Industrial Revolution in Global Perspective》（2009）</li>
 <li>Krippner，《Capitalizing on Crisis》（Harvard UP, 2011）</li>
 <li>Heinrich，〈Crisis Theory, the Law of the Tendency of the Profit Rate to Fall, and Marx’s Studies in the 1870s〉，<a href="https://monthlyreview.org/product/mr-064-11-2013-04">Monthly Review 64(11)（2013）</a></li>
 <li>Kliman, Freeman, Potts, Gusev &amp; Cooney，〈<a href="https://mpra.ub.uni-muenchen.de/48535">The Unmaking of Marx’s Capital</a>〉（2013）</li>
@@ -451,20 +756,31 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <li>Streeck，《Gekaufte Zeit》（2013；英譯《Buying Time》，Verso 2014）</li>
 <li>Shaikh，《Capitalism: Competition, Conflict, Crises》（Oxford UP, 2016）</li>
 <li>Carchedi &amp; Roberts 編，《World in Crisis》（Zero Books, 2018）</li>
+<li>OECD，<a href="https://www.oecd.org/en/publications/oecd-employment-outlook-2018_empl_outlook-2018-en/full-report/component-6.html">Employment Outlook 2018 第 2 章</a>；Schreyer &amp; Cho，〈<a href="https://www.oecd.org/en/publications/has-the-labour-share-declined_2dcfc715-en.html">Has the labour share declined? It depends</a>〉</li>
+<li>Acemoglu &amp; Restrepo，〈Automation and New Tasks〉，Journal of Economic Perspectives（2019）</li>
+<li>Beckenbach（2020），<a href="https://kobra.bibliothek.uni-kassel.de/handle/123456789/11783">Kassel 大學典藏</a></li>
+<li>FRED Blog，〈<a href="https://fredblog.stlouisfed.org/?p=4847">Intermediate input dynamics</a>〉</li>
 <li>Tooze，《Crashed》（2018）</li>
 </ul>
 <h3>非馬克思主義與批評</h3>
 <ul>
+<li>Quesnay，《經濟表》（1758）</li>
 <li>Sismondi，《政治經濟學新原理》（1819）；Malthus，《政治經濟學原理》（1820）</li>
 <li>Bagehot，《Lombard Street》（1873）</li>
 <li>Böhm-Bawerk，《馬克思體系之終結》（1896）</li>
+<li>Keynes，〈Economic Possibilities for our Grandchildren〉（1930）</li>
 <li>Hayek，《價格與生產》（1931）</li>
-<li>Keynes，《就業、利息和貨幣通論》（1936）第 12 章</li>
+<li>Keynes，《就業、利息和貨幣通論》（1936）第 11–12 章</li>
+<li>Kalecki，〈The Principle of Increasing Risk〉，Economica（1937）</li>
+<li>Leontief，《The Structure of American Economy》（1941），投入產出分析</li>
 <li>Schumpeter，《資本主義、社會主義與民主》（1942）第 7 章</li>
 <li>Kalecki，〈Political Aspects of Full Employment〉，Political Quarterly 14(4)（1943）</li>
 <li>Polanyi，《鉅變》（1944）</li>
+<li>Lewis，〈Economic Development with Unlimited Supplies of Labour〉，Manchester School（1954）</li>
+<li>Habakkuk，《American and British Technology in the Nineteenth Century》（1962）</li>
 <li>Friedman &amp; Schwartz，《A Monetary History of the United States》（Princeton UP, 1963）</li>
 <li>O’Connor，《The Fiscal Crisis of the State》（St. Martin’s, 1973）</li>
+<li>Shapiro &amp; Stiglitz，〈Equilibrium Unemployment as a Worker Discipline Device〉，American Economic Review（1984）</li>
 <li>Minsky，《Stabilizing an Unstable Economy》（Yale UP, 1986）</li>
 <li>Bernanke, Geithner &amp; Paulson，《Firefighting》（2019）</li>
 </ul>
@@ -485,8 +801,80 @@ const $=id=>document.getElementById(id);
 const f=(x,d=0)=>Number(x).toLocaleString('zh-TW',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=(x,d=1)=>f(x*100,d)+'%';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
 
-const views=['island','sectors','demand','theory'];
+/* ===================== models (pure functions) ===================== */
+/* a 比例失調：單位億元，8 年 */
+const SECT_DEF={m2:15,strat:'cut',rec:false,fix:.25,delay:0,bunch:false,wd:0};
+function sectors(o){
+  o={...SECT_DEF,...o};
+  let X1=60,X2=30,i1=0,i2=0,B1=0,B2=0,pp1=10,pp2=5,back1=0,back2=0;
+  const rows=[];
+  const plan=(X,D,i)=>Math.max(0,X+.6*((D-.5*i)-X));
+  for(let yr=1;yr<=8;yr++){
+    const ratio=yr===1?o.m2/20:(o.rec?1:o.m2/20),pes=ratio<1;
+    const c1=(2/3)*X1,c2=(2/3)*X2,fx1=o.fix*c1;
+    const def1=pes?fx1*o.delay:0;
+    let cat1=0,cat2=0;
+    const base2=c2*ratio;
+    if(o.bunch){if(pes){back1+=def1;back2+=c2-base2;}else{cat1=back1;cat2=back2;back1=back2=0;}}
+    const own1=c1-def1+cat1,M2=base2+cat2;
+    const D1=own1+M2,a1=X1+i1,s1=Math.min(a1,D1),self1=Math.min(a1,own1),to2=s1-self1;
+    const cost1=(5/6)*X1,cogs1=s1*(B1+cost1)/a1,Be1=B1+cost1-cogs1,wd1=o.wd*Be1;
+    const p1=s1-cogs1-wd1,old1=s1-cost1;
+    const w1=X1/6,k1=Math.max(5,pp1),w2=X2/6,k2=Math.max(2.5,pp2);
+    const D2=w1+k1+w2+k2,a2=X2+i2,s2=Math.min(a2,D2);
+    const cost2=(5/6)*X2,cogs2=s2*(B2+cost2)/a2,Be2=B2+cost2-cogs2,wd2=o.wd*Be2;
+    const p2=s2-cogs2-wd2,old2=s2-cost2;
+    const ie1=a1-s1,ie2=a2-s2;
+    rows.push({yr,pes,X1,c1,mat1:c1-fx1,fx1,own1,def1,cat1,cat2,M2,D1,s1,self1,to2,i0:i1,i1:ie1,p1,old1,wd1,pp1,X2,w1,k1,w2,k2,D2,s2,i20:i2,i2:ie2,p2,old2,wd2,nec:w1+w2+.6*(k1+k2),lux:.4*(k1+k2)});
+    i1=ie1;i2=ie2;B1=Be1-wd1;B2=Be2-wd2;pp1=p1;pp2=p2;
+    X1=(o.strat==='gamble'&&yr===1)?60:plan(X1,D1,i1);X2=plan(X2,D2,i2);
+  }
+  return rows;
+}
+/* c＋d 積累循環：單位萬元，60 年 */
+const ISL_DEF={sigma:.5,gL:.01,beta:2,rMin:.12,mech:true,mRate:.02,cheap:.3,scarce:true,keepK:false,th:'fixed',ir:.05,prem:.07,mstep:.004,cut:.03,rescue:.5};
+const T=60;
+function simulate(p){
+  p={...ISL_DEF,...p};
+  let L=90,K=20000,k=200,w=50,q=1,R=1;const rows=[],ev=[];let lastCV=Math.floor(k/w),tight=false;
+  const th0=p.th==='rate'?p.ir+p.prem:p.rMin;let th=th0;
+  for(let t=1;t<=T;t++){
+    const per=k+w,N=Math.min(K/per,L),idle=Math.max(0,K-N*per);
+    const nv=100*N,v=N*w,c=N*k,s=nv-v,r=s/K,u=1-N/L,thr=th,crisis=r<thr;
+    const row={t,L,N,u,w,vlp:50*R/q,k,c,v,s,nv,K,idle,r,thr,cv:k/w,sv:s/v,ws:w/100,rw:w*q/50,q,crisis,unsold:0,destroyed:0};
+    if(u<.03&&!tight){tight=true;ev.push([t,'tight',{u}]);}
+    if(u>.06)tight=false;
+    if(crisis){
+      let d=Math.min(.6,idle/K+.2+2*(thr-r));if(p.th==='cb')d*=1-p.rescue;
+      row.unsold=(1-p.sigma)*s;row.destroyed=K*d;
+      ev.push([t,'crisis',{r,thr,unsold:row.unsold,destroyed:row.destroyed,idle}]);
+      K-=row.destroyed;if(!p.keepK)k*=1-d*.3;
+    }else K+=(1-p.sigma)*s;
+    if(p.th==='minsky')th=crisis?th0:th+p.mstep;
+    else if(p.th==='cb')th=crisis?Math.max(.01,th0-p.cut):th0;
+    if(p.mech){const g=p.mRate*(p.scarce&&u<.05?2.5:1);k*=1+g*(1-p.cheap);q*=1+.3*g;}
+    L*=1+p.gL;R*=1.004;
+    const vlp=50*R/q,tg=vlp*(1+p.beta*(.10-u));w+=.6*(tg-w);w=Math.min(95,Math.max(.7*vlp,w));
+    const cv=Math.floor(k/w);if(cv>lastCV){ev.push([t+1,'cv',{cv}]);lastCV=cv;}
+    rows.push(row);
+  }
+  return {rows,ev};
+}
+function stats(rows){
+  const late=rows.slice(-10),first=rows.slice(0,20),last=rows.slice(-20),end=rows[rows.length-1];
+  const cr=rows.filter(r=>r.crisis).map(r=>r.t),gaps=cr.slice(1).map((t,i)=>t-cr[i]);
+  return {n:cr.length,gap:gaps.length?avg(gaps):0,gmin:gaps.length?Math.min(...gaps):0,gmax:gaps.length?Math.max(...gaps):0,
+    uLate:avg(late.map(r=>r.u)),uAll:avg(rows.map(r=>r.u)),pk1:Math.max(...first.map(r=>r.r)),pk2:Math.max(...last.map(r=>r.r)),
+    cvEnd:end.cv,rwEnd:end.rw,qEnd:end.q,wsLate:avg(late.map(r=>r.ws))};
+}
+const runI=p=>stats(simulate(p).rows);
+/* b 消費不足：單位億元 */
+function demand(W,C,mode){const s=100-W;const I=mode==='tugan'?Math.max(0,s-C):Math.max(0,(s-C)*Math.min(1,(W/50)**1.5));return {W,C,I,s,real:C+I,gap:Math.max(0,100-W-C-I)};}
+
+/* ===================== shared UI ===================== */
+const views=['island','sectors','demand','theory','guide'];
 function show(v){if(!views.includes(v))v='island';const mn=document.querySelector('main');if(mn&&mn.getBoundingClientRect().top<0)mn.scrollIntoView();views.forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));redrawAll();const sb=document.querySelector('nav [aria-selected=true]');if(sb)sb.parentNode.scrollLeft=sb.offsetLeft-24;if(typeof spy==='function')spy();}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.v;show(b.dataset.v);}));
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
@@ -504,98 +892,235 @@ function chart(el,n,series,o){
   T.forEach(v=>{out+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${o.fmt(v)}</text>`;});
   const step=o.xstep?o.xstep(W):1;
   for(let i=0;i<n;i+=step)out+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${o.xl(i)}</text>`;
-  series.forEach(z=>{out+=`<path d="${z.d.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('')}" fill="none" stroke="${z.c}" stroke-width="${z.w||2.2}" stroke-linejoin="round"/>`;});
-  if(o.cur!=null){out+=`<line x1="${x(o.cur)}" x2="${x(o.cur)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--ink)" stroke-dasharray="3 3"/>`;series.forEach(z=>{out+=`<circle cx="${x(o.cur)}" cy="${y(z.d[o.cur])}" r="4" fill="${z.c}"/>`;});}
+  series.forEach(z=>{out+=`<path d="${z.d.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(Math.min(v,ymax)).toFixed(1)).join('')}" fill="none" stroke="${z.c}" stroke-width="${z.w||2.2}" stroke-linejoin="round"${z.dash?' stroke-dasharray="5 4"':''}/>`;});
+  if(o.cur!=null){out+=`<line x1="${x(o.cur)}" x2="${x(o.cur)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--ink)" stroke-dasharray="3 3"/>`;series.forEach(z=>{if(!z.dash)out+=`<circle cx="${x(o.cur)}" cy="${y(Math.min(z.d[o.cur],ymax))}" r="4" fill="${z.c}"/>`;});}
   s.innerHTML=out;
 }
+const ctlIds=(root)=>[...document.querySelectorAll(root+' input,'+root+' select')].map(e=>e.id).filter(Boolean);
+function setCtl(id,v){const e=$(id);if(!e)return;if(e.type==='checkbox')e.checked=!!v;else e.value=v;}
 
-/* ---------- c + d island ---------- */
-const P={sigma:.5,gL:.01,beta:2,rMin:.12,mech:true,mRate:.02,cheap:.3};
-const presets={c:{mech:false},cd:{mech:true,mRate:.02,cheap:.3},cheap:{mech:true,mRate:.02,cheap:.8}};
-const T=60;let sim=[],sel=T-1;
-function simulate(p){
-  let L=90,K=20000,k=200,w=50,q=1,R=1;const rows=[],ev=[];let lastCV=Math.floor(k/w),tight=false;
-  for(let t=1;t<=T;t++){
-    const per=k+w,N=Math.min(K/per,L),idle=Math.max(0,K-N*per);
-    const nv=100*N,v=N*w,c=N*k,s=nv-v,r=s/K,u=1-N/L,crisis=r<p.rMin;
-    const row={t,L,N,u,w,vlp:50*R/q,k,c,v,s,nv,K,idle,r,cv:k/w,sv:s/v,crisis,unsold:0,destroyed:0};
-    if(u<.03&&!tight){tight=true;ev.push([t,`失業者幾乎被雇光（失業率 ${pct(u)}），老闆開始搶人，工資上漲。`,0]);}
-    if(u>.06)tight=false;
-    if(crisis){
-      const d=Math.min(.6,idle/K+.2+2*(p.rMin-r));row.unsold=(1-p.sigma)*s;row.destroyed=K*d;
-      ev.push([t,`危機：利潤率 ${pct(r)} 跌破 ${pct(p.rMin)}，老闆停止投資，${f(row.unsold)} 萬商品賣不掉，${f(row.destroyed)} 萬資本被消滅${idle>1?`（其中閒置資本 ${f(idle)} 萬）`:''}。`,1]);
-      K-=row.destroyed;k*=1-d*.3;
-    }else K+=(1-p.sigma)*s;
-    if(p.mech){const g=p.mRate*(u<.05?2.5:1);k*=1+g*(1-p.cheap);q*=1+.3*g;}
-    L*=1+p.gL;R*=1.004;
-    const vlp=50*R/q,tg=vlp*(1+p.beta*(.10-u));w+=.6*(tg-w);w=Math.min(95,Math.max(.7*vlp,w));
-    const cv=Math.floor(k/w);if(cv>lastCV){ev.push([t+1,`有機構成升到 ${cv} 倍：每付 1 元工資，要配 ${cv} 元以上的機器原料。`,0]);lastCV=cv;}
-    rows.push(row);
-  }
-  return {rows,ev};
+/* ===================== experiments (data) ===================== */
+const D0=runI({});
+const ny=(a,b)=>a>b?'高於':a<b?'低於':'等於';
+const EXP={
+sectors:[
+ {id:'s-eq',label:'均衡',p:{m2:20,strat:'cut',rec:false},how:'民生業買 20 億、立刻減產、不恢復',
+  theory:'《資本論》II 第 20 章：簡單再生產的交換條件 I(v+s)＝IIc。馬克思也承認簡單再生產是一種抽象（II 第 20 章第 1 節）。',
+  limit:'沒有積累、沒有技術變遷，也沒有價格變動。',
+  explain(){const R=sectors(this.p),r=R[0],n=R.filter(x=>x.i1>.05||x.i2>.05).length;return `每年機器業賣出 ${f(r.s1)} 億＝賣給自己 ${f(r.self1)}＋賣給民生業 ${f(r.to2)}。機器業的 v＋s＝${f(r.X1/3)} 億，剛好等於民生業的 c＝${f(r.M2)} 億，I(v+s)＝IIc 成立，8 年中有庫存的年數：${n}。這只是許多可能結果中的特例：民生業多買或少買一點，就不再成立。`;}},
+ {id:'s-small',label:'小衝擊被放大',p:{m2:18,strat:'gamble',rec:false},how:'民生業只買 18 億、賭一把、不恢復',
+  theory:'三個放大器：機器業自己是自己的最大顧客；收入傳遞（乘數）；庫存與調整太慢。希法亭（1910）第 16 章談生產的無政府狀態。',
+  limit:'模型沒有政府、信用、降價，下滑不會自己停下；放大的程度取決於「產量調整六成」等假設。',
+  explain(){const R=sectors(this.p),e=R[7];return `民生業每年少買 2 億機器，約占兩部類總產出 90 億的 ${pct(2/90)}。第 8 年機器業產量 ${f(e.X1,1)} 億（原本 60，剩 ${pct(e.X1/60,0)}），民生業 ${f(e.X2,1)} 億，機器業庫存 ${f(e.i1,1)} 億。放大來自三處：機器業減產就少買自己的機器原料；工資和老闆消費減少讓民生品賣不掉；產量每年只調六成、庫存分兩年消化，調整總是慢半拍。`;}},
+ {id:'s-hyst',label:'遲滯效應',p:{m2:15,strat:'cut',rec:true},how:'民生業只買 15 億、立刻減產、第 2 年起恢復',
+  theory:'遲滯（hysteresis）：暫時的衝擊留下長期的影響。再生產圖式本身沒有「回到均衡」的機制。',
+  limit:'現實中的降價、信用與政策可能把經濟拉回來，也可能讓它更糟。',
+  explain(){const R=sectors(this.p),e=R[7];return `第 2 年民生業就恢復買 ${f(R[1].M2,1)} 億機器，但第 8 年機器業產量 ${f(e.X1,1)} 億、民生業 ${f(e.X2,1)} 億，仍回不到 60、30。第 1 年少賣造成的收入損失已經傳下去，模型裡沒有把經濟拉回原點的力量。`;}},
+ {id:'s-gamble',label:'短贏長輸？',p:{m2:15,strat:'gamble',rec:true},how:'民生業只買 15 億、賭一把、第 2 年起恢復',
+  theory:'個別老闆的判斷影響整體：賭對了暫時保住產量，賭錯了庫存壓在帳上。',
+  limit:'結果取決於利潤算法與庫存跌價率；可以調高「庫存跌價率」比較。',
+  explain(){const R=sectors(this.p),e=R[7],C=sectors({...this.p,strat:'cut'})[7];return `賭一把的機器業第 2 年照樣生產 60，賣出 ${f(R[1].s1,1)} 億${R[1].s1>=R[1].X1-.05?'，當年產量全部賣掉':''}；但第 1 年留下的 ${f(R[0].i1,1)} 億庫存，到第 8 年還有 ${f(e.i1,1)} 億。第 8 年機器業產量 ${f(e.X1,1)} 億，${ny(e.X1,C.X1)}立刻減產的 ${f(C.X1,1)} 億。在「存貨按成本計價」之下，賭一把不一定吃虧；短期賣光不等於長期贏。`;}},
+ {id:'s-pess',label:'持續悲觀',p:{m2:15,strat:'cut',rec:false},how:'民生業只買 15 億、立刻減產、不恢復（預設畫面）',
+  theory:'兩部類互為市場：一邊縮手，另一邊的收入就減少（II 第 20–21 章）。',
+  limit:'「不恢復」是很強的假設：現實中舊機器終究要更新，政府與信用也會介入。',
+  explain(){const R=sectors(this.p),e=R[7];return `民生業 8 年都只買四分之三的機器。第 8 年機器業 ${f(e.X1,1)} 億（剩 ${pct(e.X1/60,0)}）、民生業 ${f(e.X2,1)} 億（剩 ${pct(e.X2/30,0)}），兩個產業互相拖累一路下滑。`;}},
+ {id:'s-renew',label:'延後更新與更新潮',p:{m2:15,strat:'cut',rec:true,delay:1,bunch:true},how:'在「遲滯效應」上把延後更新調到 100%，並開啟更新集中',
+  theory:'II 第 20 章第 11 節：累積折舊基金（只賣不買）與一次購買新機器（只買不賣）不相等時，簡單再生產也會失衡；II 第 9 章：危機是新一輪大規模投資的起點。',
+  limit:'「悲觀＝民生業少買機器的年份」與「恢復當年一次補回」都是模型假設。',
+  explain(){const R=sectors(this.p),N=sectors({...this.p,delay:0,bunch:false});return `第 1 年機器業延後了 ${f(R[0].def1,1)} 億的設備更新，需求從 ${f(N[0].D1,1)} 降到 ${f(R[0].D1,1)} 億。第 2 年恢復時，延後的更新集中補回（${f(R[1].cat1+R[1].cat2,1)} 億），機器業需求跳到 ${f(R[1].D1,1)} 億，形成更新潮。第 8 年機器業 ${f(R[7].X1,1)} 億（不延後時 ${f(N[7].X1,1)} 億）。`;}}
+],
+island:[
+ {id:'i-c',label:'只有 c',p:{mech:false},how:'關閉機械化，其餘預設',
+  theory:'馬克思提到現代工業約十年一次的週期（《資本論》I 第 23 章第 3 節，英譯第 25 章）。這裡的週期來自工資與積累的互動（危機 c）。',
+  limit:'週期長度取決於參數；只有 c 時長期利潤率上升是模型特性（見「已知的模型特性」）。',
+  explain(){const s=runI(this.p);return `60 年內危機 ${s.n} 次，間隔 ${s.gmin}–${s.gmax} 年。模型沒有任何外部衝擊，危機仍規律出現。`;}},
+ {id:'i-acc',label:'拚命積累',p:{mech:false,sigma:.3},how:'只有 c，資本家只花 30% 的利潤',
+  theory:'「積累啊，積累啊！這就是摩西和先知們！」（I 第 22 章第 3 節，英譯第 24 章）：積累越快，越快撞上勞動人口的天花板。',
+  limit:'模型裡投資一定找得到出路，沒有需求不足的問題。',
+  explain(){const s=runI(this.p),b=runI({mech:false});return `危機 ${s.n} 次（資本家花 50% 時是 ${b.n} 次），平均每 ${f(s.gap,1)} 年一次。`;}},
+ {id:'i-less',label:'少積累',p:{mech:false,sigma:.85},how:'只有 c，資本家花掉 85% 的利潤',
+  theory:'Baran & Sweezy《壟斷資本》（1966）：剩餘無處吸收時，經濟陷入長期停滯，而不是劇烈崩潰。',
+  limit:'這裡的「停滯」只表現為失業偏高，模型沒有需求面。',
+  explain(){const s=runI(this.p),h=runI({mech:false,sigma:.3});return `危機只剩 ${s.n} 次，但最後 10 年平均失業率 ${pct(s.uLate)}（拚命積累時是 ${pct(h.uLate)}）。危機變少，換來的是停滯。`;}},
+ {id:'i-cheap',label:'機器價值分界線',p:{cheap:.9},how:'持續機械化、機器每年增加 2%，把「機器本身變便宜」從 30% 調到 90%',
+  theory:'「機器增加速度 ×（1 − 變便宜程度）」決定機器價值增加多快。這是置鹽（1961）與 Heinrich（2013）爭論的核心：技術變遷會不會讓機器價值增加得比剩餘價值快。',
+  limit:'這條界線是本模型參數下的結果，不是普遍常數。',
+  explain(){const a=runI({cheap:.3}),b=runI(this.p),c=runI({cheap:.5});return `變便宜 30%：利潤率高點從前 20 年的 ${pct(a.pk1)} 變成最後 20 年的 ${pct(a.pk2)}，最後 10 年平均失業 ${pct(a.uLate)}。變便宜 90%：高點從 ${pct(b.pk1)} 變成 ${pct(b.pk2)}，最後 10 年失業 ${pct(b.uLate)}。變便宜 50%（機器價值每年約增加 1%）時，高點 ${pct(c.pk1)} → ${pct(c.pk2)}。在本模型裡，界線大約落在每年 1%。`;}},
+ {id:'i-auto',label:'技術性失業',p:{mRate:.04,cheap:0},how:'機器每年增加 4%、機器不變便宜',
+  theory:'Grossmann（1929）崩潰論的極端情境；Keynes〈我們孫輩的經濟前景〉（1930）談技術性失業；Acemoglu & Restrepo（2019）強調自動化也會創造新工作。',
+  limit:'模型沒有國家、新產業、失業救濟，也不會創造新工作，所以這不是預言。',
+  explain(){const s=runI(this.p);return `最後 10 年平均失業率 ${pct(s.uLate)}，60 年危機 ${s.n} 次，第 60 年有機構成 ${f(s.cvEnd,1)} 倍。`;}},
+ {id:'i-beta',label:'議價力被抵銷',p:{beta:4},how:'c＋d，議價力從 0.5 調到 4',
+  theory:'產業後備軍調節工資（I 第 23 章，英譯第 25 章）；馬克思〈工資、價格和利潤〉（1865）談工會能做到與做不到的事；Shapiro & Stiglitz（1984）：失業是讓工人守紀律的機制。',
+  limit:'議價力只透過失業率影響工資，沒有算進工資提高帶來的需求（見 b 分頁）。',
+  explain(){const a=runI({beta:.5}),b=runI(this.p);return `議價力 0.5：最後 10 年工資份額 ${pct(a.wsLate)}，60 年平均失業 ${pct(a.uAll)}。議價力 4：工資份額 ${pct(b.wsLate)}，平均失業 ${pct(b.uAll)}。議價力提高，主要換來更多失業，工資份額差不多。`;}},
+ {id:'i-squeeze',label:'議價力的最適點',p:{mech:false,beta:4},how:'只有 c，議價力 3 與 4 比較',
+  theory:'利潤擠壓論（Glyn & Sutcliffe 1972）；Kalecki〈充分就業的政治面向〉（1943）：資本家會抗拒讓工人議價力長期維持在高檔。',
+  limit:'模型沒有工資帶動需求的效果，所以高工資只有壞處沒有好處，這是單方面的。',
+  explain(){const a=runI({mech:false,beta:3}),b=runI(this.p);return `議價力 3：60 年後實質工資 ${f(a.rwEnd,2)} 倍，危機 ${a.n} 次。議價力 4：實質工資 ${f(b.rwEnd,2)} 倍，危機 ${b.n} 次。${b.rwEnd<a.rwEnd?'議價力太強，利潤被擠壓、危機更頻繁，工人最後拿到的反而更少。':''}`;}},
+ {id:'i-labor',label:'勞動力充足',p:{gL:.04},how:'c＋d，勞動人口每年成長從 0% 調到 4%',
+  theory:'Lewis（1954）勞動力無限供給；Habakkuk（1962）、Allen（2009）：勞動稀缺誘發機械化；Silver（2003）：資本移往勞動力便宜的地方，工人運動也跟著轉移。',
+  limit:'生產力的差距有一部分來自「缺工時加速機械化」這個假設。',
+  explain(){const a=runI({gL:0}),b=runI(this.p);return `成長 0%：危機 ${a.n} 次，最後 10 年失業 ${pct(a.uLate)}，第 60 年生產力 ${f(a.qEnd,2)} 倍。成長 4%：危機 ${b.n} 次，失業 ${pct(b.uLate)}，生產力 ${f(b.qEnd,2)} 倍。勞動力充足時很少缺工，機械化也慢下來。`;}},
+ {id:'i-tech',label:'技術決定議價成果',p:{beta:4,cheap:.9},how:'議價力 4，機器變便宜 0% 與 90% 比較',
+  theory:'分配鬥爭爭的是一塊餅，餅會不會變大由技術決定（相對剩餘價值：I 第 10 章，英譯第 12 章）。',
+  limit:'實質工資指數只看價值工資與生產力，沒有考慮商品種類的變化。',
+  explain(){const a=runI({beta:4,cheap:0}),b=runI(this.p);return `議價力都是 4。機器不變便宜時，60 年後實質工資 ${f(a.rwEnd,2)} 倍；變便宜 90% 時 ${f(b.rwEnd,2)} 倍。`;}},
+ {id:'i-low',label:'延後危機的代價',p:{rMin:.08},how:'c＋d，最低利潤率門檻降到 8%',
+  theory:'《資本論》III 第 15 章：危機透過資本貶值清理過剩，是恢復利潤率的方式；殭屍企業研究（Caballero, Hoshi & Kashyap 2008）。',
+  limit:'固定門檻下危機的定義就是「利潤率跌破門檻」，門檻低、危機少，有一部分是定義使然。',
+  explain(){const s=runI(this.p);return `危機只有 ${s.n} 次（預設 12% 時 ${D0.n} 次），但第 60 年有機構成 ${f(s.cvEnd,1)} 倍（預設 ${f(D0.cvEnd,1)} 倍），最後 20 年利潤率高點只有 ${pct(s.pk2)}（預設 ${pct(D0.pk2)}）。`;}},
+ {id:'i-cb',label:'央行救市',p:{th:'cb'},how:'門檻模式選「央行救市」：危機後隔年降息 3 個百分點、資本消滅減半',
+  theory:'Caballero, Hoshi & Kashyap（2008）：日本銀行持續放款給無力償債的企業，殭屍企業集中的產業就業創造較低迷、生產力較低。',
+  limit:'模型裡的「救市」只是降低門檻與資本消滅比例，沒有信用與資產價格。',
+  explain(){const s=runI(this.p);return `危機 ${s.n} 次（固定門檻 ${D0.n} 次），第 60 年有機構成 ${f(s.cvEnd,1)} 倍（固定 ${f(D0.cvEnd,1)} 倍），最後 20 年利潤率高點 ${pct(s.pk2)}（固定 ${pct(D0.pk2)}）。資本沒有被清理，危機反而來得更頻繁。`;}},
+ {id:'i-minsky',label:'債務推升',p:{th:'minsky'},how:'門檻模式選「債務推升」：繁榮期門檻每年上升 0.4 個百分點',
+  theory:'Minsky《Stabilizing an Unstable Economy》（1986）：債務推高投資必須達到的報酬，繁榮本身孕育不穩定。',
+  limit:'Minsky 的機制是金融結構，模型只用門檻上升來代表。',
+  explain(){const s=runI(this.p);return `危機 ${s.n} 次（固定門檻 ${D0.n} 次），間隔 ${s.gmin}–${s.gmax} 年，最後 10 年平均失業 ${pct(s.uLate)}（固定 ${pct(D0.uLate)}）。`;}},
+ {id:'i-scarce',label:'關掉缺工加速',p:{scarce:false},how:'取消「缺工時加速機械化」',
+  theory:'勞動稀缺誘發技術變遷（Habakkuk 1962；Allen 2009）。',
+  limit:'×2.5 是模型假設。',
+  explain(){const s=runI(this.p);return `危機 ${s.n} 次（預設 ${D0.n} 次），第 60 年生產力 ${f(s.qEnd,2)} 倍（預設 ${f(D0.qEnd,2)} 倍），有機構成 ${f(s.cvEnd,1)} 倍（預設 ${f(D0.cvEnd,1)} 倍），最後 10 年失業 ${pct(s.uLate)}（預設 ${pct(D0.uLate)}）。`;}}
+],
+demand:[
+ {id:'d-low',label:'壓低工資',p:{W:40,C:10,mode:'acc'},how:'工資 40 億、老闆消費 10 億、看消費市場投資',
+  theory:'《資本論》III 第 30 章：群眾的貧窮與消費受限是一切現實危機的最終原因。',
+  limit:'投資公式是模型假設。',
+  explain(){const d=demand(40,10,'acc');return `帳面利潤 ${f(d.s)} 億，但老闆只投資 ${f(d.I,1)} 億，實際賺到（消費＋投資）${f(d.real,1)} 億，${f(d.gap,1)} 億商品賣不掉。`;}},
+ {id:'d-gate',label:'工資的窄門',p:{W:50,C:10,mode:'acc'},how:'老闆消費 10 億、看消費市場，比較不同工資',
+  theory:'b 和 c 互相拉扯：工資太低賣不掉（消費不足），太高擠壓利潤（過度積累）。Kalecki 學派：「工人花掉他們拿到的，資本家拿到他們花掉的。」',
+  limit:'工資太高的壞處（危機 c）在 c＋d 分頁，這裡只看到實現利潤下降。',
+  explain(){let best=null;for(let w=30;w<=70;w++){const d=demand(w,10,'acc');if(!best||d.real>best.real+1e-9)best=d;}const a=demand(40,10,'acc'),b=demand(60,10,'acc');return `老闆消費 10 億時，實現利潤在工資 ${best.W} 億時最高（${f(best.real,1)} 億）；工資 40 億時只有 ${f(a.real,1)} 億（帳面利潤 ${f(a.s)} 億）；工資 60 億時 ${f(b.real,1)} 億。工資高於 ${best.W} 億後，實現利潤隨工資上升而下降。`;}},
+ {id:'d-tugan',label:'杜岡的反駁',p:{W:40,C:10,mode:'tugan'},how:'工資 40 億，改成把剩下的利潤全部投資',
+  theory:'杜岡—巴拉諾夫斯基與列寧：投資本身就是需求；馬克思在 II 第 20 章第 4 節也批評消費不足論是同義反覆。',
+  limit:'問題變成「老闆為什麼肯投資」，模型沒有回答。',
+  explain(){const d=demand(40,10,'tugan');return `賣不掉的商品 ${f(d.gap,1)} 億，實際賺到 ${f(d.real,1)} 億，等於帳面利潤 ${f(d.s)} 億。只要老闆肯投資，壓低工資本身不會造成賣不掉。`;}}
+]};
+const EXP_ALL=Object.entries(EXP).flatMap(([tab,a])=>a.map(e=>({...e,tab})));
+const expBtns=(tab)=>EXP[tab].map(e=>`<button class="btn" data-exp="${e.id}" aria-pressed="false">${esc(e.label)}</button>`).join('');
+function markExp(tab,id){document.querySelectorAll(`#${tab[0]}exp [data-exp]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.exp===id));}
+const HINT={island:'點上面的按鈕套用實驗，結果會顯示在這裡。',sectors:'點上面的按鈕套用實驗，結果會顯示在這裡。',demand:'點上面的按鈕套用實驗，結果會顯示在這裡。'};
+const RES={island:'ires',sectors:'sres',demand:'dres'};
+function clearExp(tab){markExp(tab,'');$(RES[tab]).textContent=HINT[tab];}
+let applying=false;
+function applyExp(id,go){
+  const e=EXP_ALL.find(x=>x.id===id);if(!e)return;applying=true;
+  if(e.tab==='island'){const p={...ISL_DEF,...e.p};Object.keys(p).forEach(k=>setCtl(k,p[k]));runIsland();}
+  else if(e.tab==='sectors'){const p={...SECT_DEF,...e.p};setCtl('m2',p.m2);setCtl('strat',p.strat);setCtl('recover',p.rec);['fix','delay','bunch','wd'].forEach(k=>setCtl(k,p[k]));runSectors();}
+  else{setCtl('wage',e.p.W);setCtl('cc',e.p.C);setCtl('imode',e.p.mode);runDemand();}
+  applying=false;markExp(e.tab,e.id);$(RES[e.tab]).textContent=e.label+'：'+e.explain();
+  if(go){location.hash=e.tab;show(e.tab);$(RES[e.tab]).scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
 }
-let EV=[];
-function readP(){['sigma','gL','beta','rMin','mRate','cheap'].forEach(k=>P[k]=+$(k).value);P.mech=$('mech').checked;
+
+/* ===================== c ＋ d island ===================== */
+const P={...ISL_DEF};
+const presets={c:{mech:false},cd:{mech:true,mRate:.02,cheap:.3},cheap:{mech:true,mRate:.02,cheap:.8}};
+let sim=[],sel=T-1,EV=[];
+const NUM_I=['sigma','gL','beta','rMin','mRate','cheap','ir','prem','mstep','cut','rescue'];
+function readP(){NUM_I.forEach(k=>P[k]=+$(k).value);P.mech=$('mech').checked;P.scarce=$('scarce').checked;P.keepK=$('keepK').checked;P.th=$('th').value;
   $('o-sigma').textContent=pct(P.sigma,0);$('o-gL').textContent=pct(P.gL,1);$('o-beta').textContent=f(P.beta,1);$('o-rMin').textContent=pct(P.rMin,1);$('o-mRate').textContent=pct(P.mRate,1);$('o-cheap').textContent=pct(P.cheap,0);
-  ['mRate','cheap'].forEach(k=>$(k).disabled=!P.mech);
+  $('o-ir').textContent=pct(P.ir,1);$('o-prem').textContent=pct(P.prem,1);$('o-mstep').textContent=pct(P.mstep,1);$('o-cut').textContent=pct(P.cut,1);$('o-rescue').textContent=pct(P.rescue,0);
+  ['mRate','cheap','scarce'].forEach(k=>$(k).disabled=!P.mech);
+  document.querySelectorAll('[data-th]').forEach(e=>e.hidden=!e.dataset.th.split(' ').includes(P.th));
   const on=!P.mech?'c':P.mRate===.02&&P.cheap===.3?'cd':P.mRate===.02&&P.cheap===.8?'cheap':'';
   document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===on));}
-function runIsland(){readP();const o=simulate(P);sim=o.rows;EV=o.ev;renderLog();renderYear();drawIsland();}
-function renderLog(){$('log').innerHTML=EV.length?EV.map(e=>`<li class="${e[2]?'cr':''}"><b>第 ${e[0]} 年</b>${esc(e[1])}</li>`).join(''):'<li>這段期間沒有發生危機。</li>';}
+function runIsland(){readP();const o=simulate(P);sim=o.rows;EV=o.ev;renderLog();renderYear();}
+function evText(e){const d=e[2];
+  if(e[1]==='tight')return `失業者幾乎被雇光（失業率 ${pct(d.u)}），老闆開始搶人，工資上漲。`;
+  if(e[1]==='cv')return `有機構成升到 ${d.cv} 倍：每付 1 元工資，要配 ${d.cv} 元以上的機器原料。`;
+  return `危機：利潤率 ${pct(d.r)} 跌破門檻 ${pct(d.thr)}，老闆停止投資，${f(d.unsold)} 萬商品賣不掉，${f(d.destroyed)} 萬資本被消滅${d.idle>1?`（其中閒置資本 ${f(d.idle)} 萬）`:''}。`;}
+function renderLog(){$('log').innerHTML=EV.length?EV.map(e=>`<li class="${e[1]==='crisis'?'cr':''}"><b>第 ${e[0]} 年</b>${esc(evText(e))}</li>`).join(''):'<li>這段期間沒有發生危機。</li>';}
 function renderYear(){
   const r=sim[sel];$('o-year').textContent='第 '+r.t+' 年';$('year').value=r.t;
   const nC=sim.slice(0,sel+1).filter(x=>x.crisis).length;
   $('kpis').innerHTML=[['利潤率',pct(r.r),r.crisis],['失業率',pct(r.u),0],['有機構成',f(r.cv,1)+' 倍',0],['剝削率',pct(r.sv,0),0],['至今危機次數',nC+' 次',nC>0]].map(k=>`<div class="kpi ${k[2]?'hot':''}"><b>${k[1]}</b><span>${k[0]}</span></div>`).join('');
   $('ledger-h').textContent=`第 ${r.t} 年帳本${r.crisis?'（危機年）':''}`;
-  const L=[['勞動人口',f(r.L,1)+' 人'],['雇用人數',f(r.N,1)+' 人'],['每人工資',f(r.w,1)+' 萬'],['勞動力價值（生活費）',f(r.vlp,1)+' 萬'],['每人配備機器原料',f(r.k,0)+' 萬'],['機器原料 c',f(r.c)+' 萬'],['工資 v',f(r.v)+' 萬'],['新價值 v＋s',f(r.nv)+' 萬'],['剩餘價值 s',f(r.s)+' 萬'],['總資本（含閒置）',f(r.K)+' 萬'],['閒置資本',f(r.idle)+' 萬'],['利潤率 s ÷ 總資本',pct(r.r)]];
+  const L=[['勞動人口',f(r.L,1)+' 人'],['雇用人數',f(r.N,1)+' 人'],['每人工資',f(r.w,1)+' 萬'],['勞動力價值（生活費）',f(r.vlp,1)+' 萬'],['工資份額 w/100',pct(r.ws)],['實質工資指數 w·q/50',f(r.rw*100,0)],['每人配備機器原料',f(r.k,0)+' 萬'],['機器原料 c',f(r.c)+' 萬'],['工資 v',f(r.v)+' 萬'],['新價值 v＋s',f(r.nv)+' 萬'],['剩餘價值 s',f(r.s)+' 萬'],['總資本（含閒置）',f(r.K)+' 萬'],['閒置資本',f(r.idle)+' 萬'],['利潤率 s ÷ 總資本',pct(r.r)],['投資門檻',pct(r.thr)]];
   if(r.crisis)L.push(['賣不掉的商品',f(r.unsold)+' 萬'],['被消滅的資本',f(r.destroyed)+' 萬']);
   $('ledger').innerHTML='<thead><tr><th>項目</th><th>數值</th></tr></thead><tbody>'+L.map(x=>`<tr${/賣不掉|消滅/.test(x[0])?' class="cr"':''}><td>${x[0]}</td><td class="num">${x[1]}</td></tr>`).join('')+'</tbody>';
   drawIsland();
 }
 function drawIsland(){
   if($('v-island').classList.contains('hidden')||!sim.length)return;
-  const xs=W=>W<520?20:10,xl=i=>(i===0?'第1年':sim[i].t);
-  chart($('ch1'),T,[{d:sim.map(r=>Math.max(0,r.u)),c:'var(--ink)',w:1.6},{d:sim.map(r=>Math.max(0,r.r)),c:'var(--brick)'}],{fmt:v=>f(v*100)+'%',xl,xstep:W=>W<520?20:10,bands:sim.map(r=>r.crisis),cur:sel});
-  chart($('ch2'),T,[{d:sim.map(r=>r.cv),c:'var(--brick)'},{d:sim.map(r=>r.sv),c:'var(--blue)'}],{fmt:v=>f(v,v<10&&v%1?1:0),xl,xstep:xs,bands:sim.map(r=>r.crisis),cur:sel});
+  const xs=W=>W<520?20:10,xl=i=>(i===0?'第1年':sim[i].t),bands=sim.map(r=>r.crisis);
+  chart($('ch1'),T,[{d:sim.map(r=>Math.max(0,r.u)),c:'var(--ink)',w:1.6},{d:sim.map(r=>r.thr),c:'var(--mute)',w:1.4,dash:1},{d:sim.map(r=>Math.max(0,r.r)),c:'var(--brick)'}],{fmt:v=>f(v*100)+'%',xl,xstep:xs,bands,cur:sel});
+  chart($('ch2'),T,[{d:sim.map(r=>r.cv),c:'var(--brick)'},{d:sim.map(r=>r.sv),c:'var(--blue)'}],{fmt:v=>f(v,v<10&&v%1?1:0),xl,xstep:xs,bands,cur:sel});
+  chart($('ch2w'),T,[{d:sim.map(r=>Math.max(0,r.u)*100),c:'var(--mute)',w:1.4,dash:1},{d:sim.map(r=>r.ws*100),c:'var(--blue)'},{d:sim.map(r=>r.rw*100),c:'var(--ink)'}],{fmt:v=>f(v),xl,xstep:xs,bands,cur:sel});
 }
-['sigma','gL','beta','rMin','mRate','cheap','mech'].forEach(id=>$(id).addEventListener('input',runIsland));
-document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const p=presets[b.dataset.p];if('mech'in p)$('mech').checked=p.mech;if(p.mRate)$('mRate').value=p.mRate;if(p.cheap!=null)$('cheap').value=p.cheap;runIsland();}));
+[...NUM_I,'mech','scarce','keepK','th'].forEach(id=>$(id).addEventListener('input',()=>{runIsland();if(!applying)clearExp('island');}));
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const p=presets[b.dataset.p];if('mech'in p)$('mech').checked=p.mech;if(p.mRate)$('mRate').value=p.mRate;if(p.cheap!=null)$('cheap').value=p.cheap;runIsland();clearExp('island');}));
 $('year').addEventListener('input',()=>{sel=+$('year').value-1;renderYear();});
 let timer=null;
 $('play').addEventListener('click',()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='播放';return;}
   if(sel>=T-1)sel=0;$('play').textContent='暫停';
   timer=setInterval(()=>{sel++;renderYear();if(sel>=T-1){clearInterval(timer);timer=null;$('play').textContent='播放';}},matchMedia('(prefers-reduced-motion: reduce)').matches?40:220);});
 
-/* ---------- a sectors ---------- */
-function sectors(m2,strat,rec){
-  let X1=60,X2=30,i1=0,i2=0,pp1=10,pp2=5;const rows=[];
-  const cons=(pp,base)=>Math.max(base,pp);
-  const plan=(X,D,i)=>Math.max(0,X+.6*((D-.5*i)-X));
-  for(let yr=1;yr<=8;yr++){
-    const ratio=yr===1?m2/20:(rec?1:m2/20),M2=(2/3)*X2*ratio;
-    const D1=(2/3)*X1+M2,a1=X1+i1,s1=Math.min(a1,D1);i1=a1-s1;const p1=s1-(5/6)*X1;
-    const D2=X1/6+cons(pp1,5)+X2/6+cons(pp2,2.5),a2=X2+i2,s2=Math.min(a2,D2);i2=a2-s2;const p2=s2-(5/6)*X2;
-    rows.push({yr,X1,M2,D1,s1,i1,p1,X2,D2,s2,i2,p2});pp1=p1;pp2=p2;
-    X1=(strat==='gamble'&&yr===1)?60:plan(X1,D1,i1);X2=plan(X2,D2,i2);
-  }
-  return rows;
-}
+/* ===================== a sectors ===================== */
+let SR=[],SO={},syr=1;
+const COLS=[
+ ['yr','年','模擬年份',1,r=>'第 '+r.yr+' 年'],
+ ['M2','民生業買機器','民生業（第 II 部類）向機器業購買的機器原料',1],
+ ['X1','機器業產量','機器業（第 I 部類）當年生產的價值',1],
+ ['self1','賣給自己','機器業賣給機器業自己的部分＝min(可售量, 自己的需求)',0],
+ ['to2','賣給民生業','機器業賣給民生業的部分；與「賣給自己」相加等於機器業賣出',0],
+ ['s1','機器業賣出','賣給自己＋賣給民生業',1],
+ ['i1','機器業庫存','年底賣不掉、留到明年的商品',1],
+ ['p1','機器業利潤','存貨按成本計價：賣出＋期末存貨成本 − 期初存貨成本 − 當年生產成本 − 庫存跌價',1],
+ ['old1','舊算法利潤','賣出 − 當年生產成本，僅供對照',0],
+ ['X2','民生業產量','民生業（第 II 部類）當年生產的價值',1],
+ ['w1','I 工人','機器業工人的工資＝機器業產量的 ⅙',0],
+ ['k1','I 老闆','機器業老闆的消費＝去年利潤，最少 5 億',0],
+ ['w2','II 工人','民生業工人的工資＝民生業產量的 ⅙',0],
+ ['k2','II 老闆','民生業老闆的消費＝去年利潤，最少 2.5 億',0],
+ ['s2','民生業賣出','min(可售量, 民生品需求)',1],
+ ['i2','民生業庫存','年底賣不掉、留到明年的商品',1],
+ ['p2','民生業利潤','存貨按成本計價，同機器業',0]];
+function readS(){return {m2:+$('m2').value,strat:$('strat').value,rec:$('recover').checked,fix:+$('fix').value,delay:+$('delay').value,bunch:$('bunch').checked,wd:+$('wd').value};}
 function runSectors(){
-  const m2=+$('m2').value,st=$('strat').value,rec=$('recover').checked;$('o-m2').textContent=m2+' 億';
-  const R=sectors(m2,st,rec),last=R[R.length-1],mx=Math.max(...R.map(r=>r.X1+r.i1));
+  SO=readS();$('o-m2').textContent=SO.m2+' 億';$('o-fix').textContent=pct(SO.fix,0);$('o-delay').textContent=pct(SO.delay,0);$('o-wd').textContent=pct(SO.wd,0);
+  const R=SR=sectors(SO),last=R[R.length-1],mx=Math.max(...R.map(r=>r.X1+r.i0));
   $('sbars').innerHTML='<div class="row key"><span></span><span>深色＝賣出，紅色＝積成庫存</span><span></span></div>'+R.map(r=>`<div class="row"><span>第 ${r.yr} 年 產 ${f(r.X1,1)}</span><span class="track"><span class="seg" style="width:${r.s1/mx*100}%;background:var(--ink)"></span><span class="seg" style="width:${r.i1/mx*100}%;background:var(--brick)"></span></span><span class="v">${f(r.i1,1)} 庫存</span></div>`).join('');
-  $('stab').innerHTML='<thead><tr><th>年</th><th>民生業買機器</th><th>機器業產量</th><th>機器業賣出</th><th>機器業庫存</th><th>機器業利潤</th><th>民生業產量</th><th>民生業賣出</th><th>民生業庫存</th></tr></thead><tbody>'+R.map(r=>`<tr class="${r.i1>.05||r.i2>.05?'cr':''}"><td>第 ${r.yr} 年</td>${[r.M2,r.X1,r.s1,r.i1,r.p1,r.X2,r.s2,r.i2].map(v=>`<td class="num">${f(v,1)}</td>`).join('')}</tr>`).join('')+'</tbody>';
-  const job=(1-last.X1/60)*100;
-  let say;
-  if(m2===20)say='民生業照常買 20 億機器，兩部類的交換剛好對上，每年都全部賣掉。';
-  else if(rec)say=`民生業第 2 年就恢復採購。${st==='gamble'?`賭一把的機器業第 2 年賣出 ${f(R[1].s1,1)} 億，暫時賭贏；`:''}但第 1 年少賣的錢已經讓兩邊的收入和訂單縮水，到第 8 年機器業 ${f(last.X1,1)} 億、民生業 ${f(last.X2,1)} 億，停在比原來（60、30）低的水準。模型裡沒有任何力量會自動把經濟拉回原點。`;
-  else say=`民生業一直少買，機器業${st==='gamble'?`第 2 年照常生產，庫存堆到 ${f(R[1].i1,1)} 億，之後被迫減產得更快`:'立刻減產'}。工人和老闆收入減少，又讓民生業賣不掉、再少買機器。到第 8 年機器業產量只剩 ${f(last.X1,1)} 億（就業少了約 ${f(job,0)}%），民生業只剩 ${f(last.X2,1)} 億。`;
-  $('ssay').textContent=say;
+  const extra=[];if(SO.delay>0)extra.push(['def1','延後更新','悲觀年份機器業延後的設備更新',0]);if(SO.bunch)extra.push(['catx','補回更新','恢復當年集中補回的設備更新（兩業合計）',0,r=>f(r.cat1+r.cat2,1)]);if(SO.wd>0)extra.push(['wdx','庫存跌價','兩業庫存跌價損失合計',0,r=>f(r.wd1+r.wd2,1)]);
+  const cols=[...COLS.slice(0,9),...extra,...COLS.slice(9)];
+  $('stab').innerHTML='<thead><tr>'+cols.map(c=>`<th title="${esc(c[2])}"${c[3]?'':' class="fx"'}>${c[1]}</th>`).join('')+'</tr></thead><tbody>'+R.map(r=>`<tr data-y="${r.yr}" tabindex="0" class="${r.i1>.05||r.i2>.05?'cr':''}${r.yr===syr?' sel':''}">`+cols.map(c=>{const v=c[4]?c[4](r):f(r[c[0]],1);return c[0]==='yr'?`<td>${v}</td>`:`<td class="num${c[3]?'':' fx'}">${v}</td>`;}).join('')+'</tr>').join('')+'</tbody>';
+  const job=(1-last.X1/60)*100;let say;
+  if(SO.m2===20&&!SO.delay)say='民生業照常買 20 億機器，兩部類的交換剛好對上，每年都全部賣掉。';
+  else if(SO.rec)say=`民生業第 2 年就恢復採購。${SO.strat==='gamble'?`賭一把的機器業第 2 年賣出 ${f(R[1].s1,1)} 億；`:''}但第 1 年少賣的錢已經讓兩邊的收入和訂單縮水，到第 8 年機器業 ${f(last.X1,1)} 億、民生業 ${f(last.X2,1)} 億${last.X1<59.5?'，停在比原來（60、30）低的水準。模型裡沒有任何力量會自動把經濟拉回原點。':'。'}`;
+  else say=`民生業一直少買，機器業${SO.strat==='gamble'?`第 2 年照常生產，庫存堆到 ${f(R[1].i1,1)} 億，之後被迫減產`:'立刻減產'}。工人和老闆收入減少，又讓民生業賣不掉、再少買機器。到第 8 年機器業產量只剩 ${f(last.X1,1)} 億（就業少了約 ${f(job,0)}%），民生業只剩 ${f(last.X2,1)} 億。`;
+  $('ssay').textContent=say;renderNote();
 }
-['m2','strat','recover'].forEach(id=>$(id).addEventListener('input',runSectors));
+function yearNote(R,y){
+  const r=R[y-1],p=y>1?R[y-2]:null,out=[];
+  if(y===1){
+    if(r.M2<19.95||r.def1>0)out.push(`民生業只買 ${f(r.M2,1)} 億機器（正常 20 億），機器業需求＝自己用的 ${f(r.own1,1)} 億＋${f(r.M2,1)} 億＝${f(r.D1,1)} 億，有 ${f(r.i1,1)} 億堆進倉庫，利潤從 10 億${r.p1<9.95?'降到':'維持在'} ${f(r.p1,1)} 億。`);
+    else out.push(`兩部類交換剛好對上：機器業賣給民生業 ${f(r.to2,1)} 億，等於機器業的 v＋s；I(v+s)＝IIc。`);
+    if(r.i2<.05)out.push(`民生業今年還賣得掉，因為機器業老闆是按去年的利潤（${f(r.pp1,1)} 億）安排今年的開銷；衝擊要到明年才傳過來。`);
+  }else{
+    if(r.X1<p.X1-.05)out.push(`機器業減產後，自己需要的機器原料也減少（${f(p.own1,1)} → ${f(r.own1,1)}），等於自己砍自己的訂單。`);
+    if(r.i2>.05&&!R.slice(0,y-1).some(x=>x.i2>.05))out.push(`民生業第一次賣不完：民生品需求 ${f(r.D2,1)} 億（機器業工人 ${f(r.w1,1)}、機器業老闆 ${f(r.k1,1)}、民生業工人 ${f(r.w2,1)}、民生業老闆 ${f(r.k2,1)}），比可售量 ${f(r.X2+r.i20,1)} 億少 ${f(r.i2,1)} 億。`);
+    if(r.k1<p.k1-.05)out.push(`機器業老闆按去年的利潤 ${f(r.pp1,1)} 億安排消費，比前一年少 ${f(p.k1-r.k1,1)} 億。`);
+  }
+  if(r.def1>.05)out.push(`悲觀之下，機器業延後了 ${f(r.def1,1)} 億的設備更新，讓舊機器多撐一年。`);
+  if(r.cat1+r.cat2>.05)out.push(`需求恢復，延後的更新集中在今年發生（機器業 ${f(r.cat1,1)} 億、民生業 ${f(r.cat2,1)} 億），形成更新潮。`);
+  if(r.s1>r.X1+.05)out.push(`機器業賣出 ${f(r.s1,1)} 億大於產量 ${f(r.X1,1)} 億：多出來的是之前累積的庫存。`);
+  if(r.s2>r.X2+.05)out.push(`民生業賣出 ${f(r.s2,1)} 億大於產量 ${f(r.X2,1)} 億：多出來的是之前累積的庫存。`);
+  if(r.i1>r.X1/2)out.push(`機器業庫存 ${f(r.i1,1)} 億，已超過當年產量的一半。`);
+  if(r.i2>r.X2/2)out.push(`民生業庫存 ${f(r.i2,1)} 億，已超過當年產量的一半。`);
+  if(r.wd1+r.wd2>.05)out.push(`庫存跌價損失 ${f(r.wd1+r.wd2,1)} 億，直接吃掉利潤，也壓低老闆明年的消費。`);
+  const R1=R[0];if(r.k1+r.k2<R1.k1+R1.k2-.05)out.push(`老闆消費比第 1 年少 ${pct(1-(r.k1+r.k2)/(R1.k1+R1.k2),0)}：奢侈品（IIb）需求少 ${pct(1-r.lux/R1.lux,0)}，必需品（IIa）需求少 ${pct(1-r.nec/R1.nec,0)}。利潤縮水時，奢侈品先受衝擊。`);
+  if(!out.length)out.push('這一年兩部類都照常買賣，沒有新的庫存。');
+  return `第 ${y} 年：`+out.join('');
+}
+function renderNote(){$('o-syr').textContent='第 '+syr+' 年';$('syr').value=syr;$('snote').textContent=yearNote(SR,syr);document.querySelectorAll('#stab tbody tr').forEach(tr=>tr.classList.toggle('sel',+tr.dataset.y===syr));}
+['m2','strat','recover','fix','delay','bunch','wd'].forEach(id=>$(id).addEventListener('input',()=>{runSectors();if(!applying)clearExp('sectors');}));
+$('syr').addEventListener('input',()=>{syr=+$('syr').value;renderNote();});
+$('stab').addEventListener('click',e=>{const tr=e.target.closest('tr[data-y]');if(tr){syr=+tr.dataset.y;renderNote();}});
+$('stab').addEventListener('keydown',e=>{const tr=e.target.closest('tr[data-y]');if(tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();syr=+tr.dataset.y;renderNote();}});
+function setTable(full){$('stab').classList.toggle('brief',!full);$('tb-full').setAttribute('aria-pressed',full);$('tb-brief').setAttribute('aria-pressed',!full);}
+$('tb-full').addEventListener('click',()=>setTable(true));$('tb-brief').addEventListener('click',()=>setTable(false));
 
-/* ---------- b demand ---------- */
-function demand(W,C,mode){const s=100-W;const I=mode==='tugan'?Math.max(0,s-C):Math.max(0,(s-C)*Math.min(1,(W/50)**1.5));return {W,C,I,s,gap:Math.max(0,100-W-C-I)};}
+/* ===================== b demand ===================== */
 function runDemand(){
   const W=+$('wage').value,C=+$('cc').value,mode=$('imode').value;$('o-wage').textContent=W+' 億';$('o-cc').textContent=C+' 億';
   const d=demand(W,C,mode);
@@ -604,15 +1129,23 @@ function runDemand(){
 <div class="row"><span>工人買</span><span class="track">${seg(d.W,'var(--ink)')}</span><span class="v">${f(d.W)}</span></div>
 <div class="row"><span>老闆消費</span><span class="track">${seg(d.C,'var(--blue)')}</span><span class="v">${f(d.C)}</span></div>
 <div class="row"><span>老闆投資</span><span class="track">${seg(d.I,'var(--blue)')}</span><span class="v">${f(d.I,1)}</span></div>
-<div class="row"><span>賣不掉</span><span class="track">${seg(d.gap,'var(--brick)')}</span><span class="v" style="color:var(--brick)">${f(d.gap,1)}</span></div>`;
-  $('dsay').textContent=mode==='tugan'?`利潤 ${d.s} 億，老闆消費 ${C} 億，其餘 ${d.s-C} 億全部投資，需求剛好等於 100。杜岡的論點：只要老闆肯投資，壓低工資本身不會造成賣不掉。問題變成「他們為什麼肯投資」。`
+<div class="row"><span>賣不掉</span><span class="track">${seg(d.gap,'var(--brick)')}</span><span class="v" style="color:var(--brick)">${f(d.gap,1)}</span></div>
+<div class="row tot"><span>老闆實際賺到</span><span class="track">${seg(d.real,'var(--blue)')}</span><span class="v">${f(d.real,1)}</span></div>`;
+  $('dsay').textContent=(mode==='tugan'?`利潤 ${d.s} 億，老闆消費 ${C} 億，其餘 ${d.s-C} 億全部投資，需求剛好等於 100。杜岡的論點：只要老闆肯投資，壓低工資本身不會造成賣不掉。問題變成「他們為什麼肯投資」。`
    :d.gap<.05?`工資 ${W} 億，消費市場夠大，老闆願意把 ${f(d.I,1)} 億全部投資，商品全部賣掉。`
-   :`工資壓到 ${W} 億，利潤變成 ${d.s} 億，但消費市場縮小，老闆只肯投資 ${f(d.I,1)} 億（要 ${f(d.s-C,1)} 億才夠），於是 ${f(d.gap,1)} 億商品賣不掉。`;
+   :`工資壓到 ${W} 億，利潤變成 ${d.s} 億，但消費市場縮小，老闆只肯投資 ${f(d.I,1)} 億（要 ${f(d.s-C,1)} 億才夠），於是 ${f(d.gap,1)} 億商品賣不掉。`)+`帳面利潤 ${f(d.s)} 億，老闆實際賺到（消費＋投資）${f(d.real,1)} 億。`;
   drawDemand();
 }
-function drawDemand(){if($('v-demand').classList.contains('hidden'))return;const C=+$('cc').value,mode=$('imode').value,ws=[];for(let w=30;w<=70;w++)ws.push(w);
-  chart($('ch3'),ws.length,[{d:ws.map(w=>demand(w,C,mode).gap),c:'var(--brick)'}],{ymax:Math.max(5,...ws.map(w=>demand(w,C,mode).gap))*1.12,fmt:v=>f(v),xl:i=>ws[i],xstep:W=>W<520?10:5,cur:+$('wage').value-30});}
-['wage','cc','imode'].forEach(id=>$(id).addEventListener('input',runDemand));
+function drawDemand(){if($('v-demand').classList.contains('hidden'))return;const C=+$('cc').value,mode=$('imode').value,ws=[];for(let w=30;w<=70;w++)ws.push(w);const D=ws.map(w=>demand(w,C,mode));
+  chart($('ch3'),ws.length,[{d:D.map(d=>d.real),c:'var(--blue)'},{d:D.map(d=>d.gap),c:'var(--brick)'}],{ymax:Math.max(5,...D.map(d=>Math.max(d.gap,d.real)))*1.12,fmt:v=>f(v),xl:i=>ws[i],xstep:W=>W<520?10:5,cur:+$('wage').value-30});}
+['wage','cc','imode'].forEach(id=>$(id).addEventListener('input',()=>{runDemand();if(!applying)clearExp('demand');}));
+
+/* ===================== guide & experiment buttons ===================== */
+['island','sectors','demand'].forEach(tab=>{$(tab[0]+'exp').innerHTML=expBtns(tab);$(RES[tab]).textContent=HINT[tab];});
+document.querySelectorAll('[data-exp]').forEach(b=>b.addEventListener('click',()=>applyExp(b.dataset.exp,false)));
+const card=e=>`<article class="panel gcard"><h3>${esc(e.label)}</h3><dl><dt>怎麼調</dt><dd>${esc(e.how)}</dd><dt>會看到什麼</dt><dd>${esc(e.explain())}</dd><dt>呼應的理論</dt><dd>${esc(e.theory)}</dd><dt>限制</dt><dd>${esc(e.limit)}</dd></dl><button class="btn pri" data-go-exp="${e.id}">套用並前往</button></article>`;
+$('g-s').innerHTML=EXP.sectors.map(card).join('');$('g-i').innerHTML=EXP.island.map(card).join('');$('g-d').innerHTML=EXP.demand.map(card).join('');
+document.querySelectorAll('[data-go-exp]').forEach(b=>b.addEventListener('click',()=>applyExp(b.dataset.goExp,true)));
 
 function redrawAll(){drawIsland();drawDemand();}
 $('theme').addEventListener('click',()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,t=dark?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('theme',t);}catch(e){}redrawAll();});
@@ -620,7 +1153,8 @@ document.querySelectorAll('a[hreflang]').forEach(a=>a.addEventListener('click',(
 const tocB=[...document.querySelectorAll('.toc [data-go]')];
 let spyQ=0;function spy(){spyQ=0;if($('v-theory').classList.contains('hidden'))return;let cur=tocB[0];for(const b of tocB){const t=$(b.dataset.go);if(t&&t.getBoundingClientRect().top<innerHeight*.3)cur=b;}tocB.forEach(b=>b.classList.toggle('on',b===cur));}
 addEventListener('scroll',()=>{if(!spyQ)spyQ=requestAnimationFrame(spy);},{passive:true});
-const ro=new ResizeObserver(redrawAll);['ch1','ch2','ch3'].forEach(id=>ro.observe($(id)));
+const ro=new ResizeObserver(redrawAll);['ch1','ch2','ch2w','ch3'].forEach(id=>ro.observe($(id)));
+setTable(!matchMedia('(max-width: 700px)').matches);
 runIsland();runSectors();runDemand();show(location.hash.slice(1));
 }
 </script>
